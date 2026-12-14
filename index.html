@@ -1,0 +1,1699 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="FLUXO — mapeamento completo de gestão de projetos, produto e entrega ágil: discovery, user stories, DER, work items, sprints, QA, UX e releases. Por Karolaine Brandelero." />
+<link rel="icon" href="data:," />
+<title>FLUXO — Gestão de Projetos, Produto &amp; Entrega Ágil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#06080d; --bg2:#090d15; --panel:#0c111b; --panel2:#101726; --panel3:#141d30;
+  --line:rgba(148,178,225,.14); --line2:rgba(148,178,225,.26);
+  --text:#eef3fa; --muted:#9fb0c6; --faint:#6d7f99;
+  --cyan:#22d3ee; --lime:#a3e635; --violet:#a78bfa; --amber:#fbbf24; --pink:#f472b6; --blue:#60a5fa; --red:#fb7185; --teal:#2dd4bf;
+  --radius:18px; --nav-h:58px;
+  --font-d:"Sora",system-ui,sans-serif; --font-b:"IBM Plex Sans",system-ui,sans-serif; --font-m:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-b);font-size:16.5px;line-height:1.62;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+::selection{background:var(--cyan);color:#04202a}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
+a{color:var(--cyan)}
+h1,h2,h3,h4{font-family:var(--font-d);line-height:1.12;margin:0;letter-spacing:-.015em}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+.mono{font-family:var(--font-m)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+section{padding:92px 0 30px;position:relative}
+.sec-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:14px}
+.sec-num{font-family:var(--font-m);font-size:.82rem;font-weight:600;color:#04202a;background:var(--cyan);
+  border-radius:9px;padding:7px 10px;line-height:1;flex:none;margin-top:10px}
+.sec-num.v{background:var(--violet);color:#1d103f}.sec-num.l{background:var(--lime);color:#1c2b04}
+.sec-num.a{background:var(--amber);color:#33230a}.sec-num.p{background:var(--pink);color:#38091f}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:800}
+.sec-lead{color:var(--muted);max-width:760px;font-size:1.06rem;margin:0 0 34px 64px}
+@media(max-width:640px){.sec-lead{margin-left:0}.sec-head{gap:12px}section{padding:64px 0 20px}}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-m);font-size:.72rem;font-weight:600;
+  padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{font-size:1.12rem;margin-bottom:8px}
+.card p,.card li{color:var(--muted);font-size:.96rem}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.check-list li{padding:5px 0 5px 26px;position:relative;color:var(--muted);font-size:.96rem}
+.check-list li::before{content:"✓";position:absolute;left:0;color:var(--lime);font-weight:700}
+.arrow-list li{padding:5px 0 5px 24px;position:relative;color:var(--muted);font-size:.96rem}
+.arrow-list li::before{content:"→";position:absolute;left:0;color:var(--cyan)}
+.mini-h{font-family:var(--font-m);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th{font-family:var(--font-m);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+  text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+td:first-child{color:var(--text);font-weight:500}
+tr:last-child td{border-bottom:0}
+@media(max-width:680px){
+  table.stack thead{display:none}
+  table.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  table.stack td{display:block;border:0;padding:3px 2px}
+  table.stack td::before{content:attr(data-l)": ";font-family:var(--font-m);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  table.stack td:first-child::before{content:""}
+  table.stack td:first-child{font-size:1rem;padding-bottom:6px}
+}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--font-m);font-size:.8rem;font-weight:500;padding:8px 14px;border-radius:999px;
+  border:1px solid var(--line2);color:var(--muted);transition:.2s;min-height:36px}
+.chip:hover{color:var(--text);border-color:var(--cyan)}
+.chip[aria-pressed="true"],.chip.active{background:var(--cyan);color:#04202a;border-color:var(--cyan);font-weight:600}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:60;display:flex;align-items:center;gap:18px;
+  padding:0 20px;background:rgba(6,8,13,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--font-d);font-weight:800;font-size:1.18rem;letter-spacing:.06em;color:var(--text);text-decoration:none;flex:none}
+.logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:500;padding:8px 11px;border-radius:9px;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center}
+.nav-links a:hover{color:var(--text);background:rgba(148,178,225,.09)}
+.nav-links a.active{color:var(--cyan);background:rgba(34,211,238,.1)}
+#progress{position:fixed;top:var(--nav-h);left:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--lime),var(--violet));width:0;z-index:61}
+
+/* ---------- HERO ---------- */
+.hero{padding:calc(var(--nav-h) + 64px) 0 70px;overflow:hidden;
+  background:
+   radial-gradient(900px 480px at 85% -10%,rgba(34,211,238,.16),transparent 60%),
+   radial-gradient(760px 460px at -10% 30%,rgba(167,139,250,.14),transparent 60%),
+   radial-gradient(600px 400px at 55% 115%,rgba(163,230,53,.08),transparent 60%),var(--bg)}
+.hero-grid-bg{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(148,178,225,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,178,225,.05) 1px,transparent 1px);
+  background-size:54px 54px;mask-image:radial-gradient(ellipse 90% 80% at 50% 20%,#000 30%,transparent 75%)}
+.hero .wrap{position:relative}
+.hero-eyebrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.hero h1{font-size:clamp(4.6rem,15vw,12.5rem);font-weight:800;letter-spacing:-.02em;line-height:.92;
+  background:linear-gradient(95deg,#fff 15%,var(--cyan) 48%,var(--lime) 78%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-family:var(--font-d);font-size:clamp(1.35rem,3.4vw,2.2rem);font-weight:700;margin-top:14px;max-width:820px}
+.hero-sub em{font-style:normal;color:var(--cyan)}
+.hero-lead{color:var(--muted);max-width:700px;margin-top:16px;font-size:1.08rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.95rem;padding:13px 22px;border-radius:13px;
+  text-decoration:none;border:1px solid var(--line2);color:var(--text);transition:.2s;min-height:46px}
+.btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.btn.solid{background:var(--cyan);color:#04202a;border-color:var(--cyan)}
+.btn.solid:hover{background:#67e8f9}
+.pipe{margin-top:56px;background:rgba(12,17,27,.75);border:1px solid var(--line);border-radius:20px;padding:26px 24px 20px;position:relative;overflow:hidden}
+.pipe-track{position:relative;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--violet),var(--cyan),var(--lime),var(--amber),var(--pink));margin:26px 6px 0}
+.pipe-pulse{position:absolute;top:50%;left:0;width:15px;height:15px;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 5px rgba(34,211,238,.35),0 0 22px 6px rgba(34,211,238,.55);transform:translate(-50%,-50%);
+  animation:travel 7s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes travel{0%{left:0}88%{left:100%}100%{left:100%;opacity:0}}
+.pipe-nodes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:-13px;position:relative}
+.pipe-node{text-align:center}
+.pipe-node i{display:block;width:22px;height:22px;margin:0 auto;border-radius:50%;background:var(--bg2);border:3px solid var(--c,var(--cyan));position:relative;z-index:1}
+.pipe-node b{display:block;font-family:var(--font-d);font-size:.86rem;margin-top:12px}
+.pipe-node small{color:var(--faint);font-size:.76rem;line-height:1.35;display:block;margin-top:2px}
+@media(max-width:760px){.pipe-nodes{grid-template-columns:repeat(3,1fr);gap:20px 8px}.pipe-track{display:none}.pipe-nodes{margin-top:0}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:rgba(12,17,27,.75);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.kpi .v{font-family:var(--font-d);font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;line-height:1}
+.kpi .v small{font-size:1rem;color:var(--muted);font-weight:600}
+.kpi .k{font-family:var(--font-m);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:9px}
+.kpi p{color:var(--muted);font-size:.87rem;margin-top:6px}
+.hero-note{margin-top:20px;color:var(--faint);font-size:.9rem}
+.hero-note b{color:var(--muted)}
+
+/* ---------- MAPA / JORNADA ---------- */
+.stages{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media(max-width:1080px){.stages{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){.stages{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:430px){.stages{grid-template-columns:repeat(2,1fr)}}
+.stage{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:15px;
+  padding:16px 14px 14px;transition:.2s;min-height:104px}
+.stage:hover{border-color:var(--c);transform:translateY(-2px)}
+.stage[aria-pressed="true"]{border-color:var(--c);background:linear-gradient(160deg,var(--panel3),var(--panel));box-shadow:0 0 0 1px var(--c),0 14px 34px -18px var(--c)}
+.stage .n{font-family:var(--font-m);font-size:.72rem;font-weight:600;color:var(--c)}
+.stage b{display:block;font-family:var(--font-d);font-size:.93rem;line-height:1.25;margin-top:6px}
+.stage small{color:var(--faint);font-size:.76rem;display:block;margin-top:5px;line-height:1.35}
+.stage .arr{position:absolute;top:14px;right:12px;color:var(--faint);font-size:.8rem}
+.detail{margin-top:16px;border:1px solid var(--line2);border-radius:20px;overflow:hidden;background:linear-gradient(160deg,var(--panel2),var(--panel))}
+.detail-head{padding:26px 28px 20px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between}
+.detail-head h3{font-size:clamp(1.4rem,3vw,1.9rem)}
+.detail-head .obj{color:var(--muted);max-width:640px;margin-top:8px}
+.detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.detail-grid>div{padding:22px 24px;border-right:1px solid var(--line)}
+.detail-grid>div:last-child{border-right:0}
+@media(max-width:980px){.detail-grid{grid-template-columns:repeat(2,1fr)}.detail-grid>div{border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.detail-grid{grid-template-columns:1fr}.detail-grid>div{border-right:0}}
+.role-row{display:flex;flex-wrap:wrap;gap:7px}
+.role{font-family:var(--font-m);font-size:.74rem;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(148,178,225,.1);color:var(--text)}
+.role.lead{background:var(--cyan);color:#04202a}
+
+/* ---------- STORIES ---------- */
+.hier{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-bottom:26px}
+.hier .h{flex:1 1 180px;border:1px solid var(--line);border-radius:15px;padding:18px;background:var(--panel)}
+.hier .h b{font-family:var(--font-d);display:block;font-size:1.02rem}
+.hier .h small{color:var(--muted);font-size:.86rem;display:block;margin-top:5px;line-height:1.5}
+.hier .sep{align-self:center;color:var(--cyan);font-weight:700}
+.template-box{border:1px dashed var(--line2);border-radius:16px;padding:22px 24px;background:rgba(34,211,238,.04);margin-bottom:26px}
+.template-box .t{font-family:var(--font-d);font-size:clamp(1.1rem,2.6vw,1.45rem);font-weight:700;line-height:1.45}
+.template-box .t span{color:var(--cyan)}
+.story-card{border:1px solid var(--line2);border-radius:20px;background:linear-gradient(160deg,var(--panel2),var(--panel));padding:28px}
+.story-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.gwt{display:grid;gap:12px}
+.gwt div{border:1px solid var(--line);border-radius:13px;padding:15px 18px;background:rgba(6,8,13,.4);color:var(--muted);font-size:.95rem}
+.gwt b{font-family:var(--font-m);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.gwt .d b{color:var(--violet)}.gwt .q b{color:var(--amber)}.gwt .e b{color:var(--lime)}
+.invest{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:16px}
+@media(max-width:980px){.invest{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:540px){.invest{grid-template-columns:repeat(2,1fr)}}
+.invest div{border:1px solid var(--line);border-radius:13px;padding:15px;background:var(--panel)}
+.invest b{font-family:var(--font-d);font-size:1.5rem;color:var(--cyan);display:block;line-height:1}
+.invest span{font-weight:600;font-size:.88rem;display:block;margin-top:7px}
+.invest small{color:var(--muted);font-size:.8rem;line-height:1.45;display:block;margin-top:3px}
+.points{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.point{width:46px;height:46px;border-radius:12px;border:1px solid var(--line2);font-family:var(--font-m);font-weight:600;font-size:1rem;transition:.15s}
+.point:hover{border-color:var(--lime)}
+.point.sel{background:var(--lime);color:#1c2b04;border-color:var(--lime)}
+
+/* ---------- DER ---------- */
+.der-shell{border:1px solid var(--line2);border-radius:20px;background:
+  radial-gradient(700px 380px at 50% 0%,rgba(167,139,250,.1),transparent 65%),var(--panel);padding:18px}
+.der-shell svg{width:100%;height:auto;display:block}
+.ent{cursor:pointer}
+.ent rect{fill:#101726;stroke:rgba(148,178,225,.35);stroke-width:1.4;rx:12;transition:.15s}
+.ent:hover rect,.ent:focus rect{stroke:var(--cyan);stroke-width:2.2}
+.ent.sel rect{stroke:var(--lime);stroke-width:2.6;fill:#16211a}
+.ent text{fill:var(--text);font-family:var(--font-d);font-weight:700;font-size:17px;text-anchor:middle;pointer-events:none}
+.ent .sub{fill:var(--faint);font-family:var(--font-m);font-weight:400;font-size:11.5px}
+.rel{stroke:rgba(148,178,225,.4);stroke-width:1.5;fill:none}
+.rel-lbl{fill:var(--cyan);font-family:var(--font-m);font-size:13px;font-weight:600;text-anchor:middle;
+  paint-order:stroke;stroke:#0c111b;stroke-width:5px}
+.der-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-top:16px;align-items:start}
+@media(max-width:900px){.der-grid{grid-template-columns:1fr}}
+.attr-table td:first-child{font-family:var(--font-m);font-size:.88rem}
+.pk{color:var(--amber);font-weight:600}.fk{color:var(--violet);font-weight:600}
+.flow-states{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.state{font-family:var(--font-m);font-size:.82rem;font-weight:600;padding:10px 16px;border-radius:11px;border:1.5px solid var(--c,var(--cyan));color:var(--text);background:rgba(6,8,13,.45)}
+.flow-states .sep{color:var(--faint)}
+.seq{display:grid;gap:0}
+.seq-row{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line);align-items:start}
+.seq-row:last-child{border-bottom:0}
+.seq-row .who{font-family:var(--font-m);font-size:.8rem;font-weight:600;color:var(--cyan);padding-top:2px}
+.seq-row p{color:var(--muted);font-size:.94rem}
+.seq-row p b{color:var(--text)}
+@media(max-width:560px){.seq-row{grid-template-columns:1fr;gap:3px}}
+
+/* ---------- WORK ITEMS ---------- */
+.wi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:1080px){.wi-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.wi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.wi-grid{grid-template-columns:1fr}}
+.wi{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:15px;padding:19px;background:var(--panel)}
+.wi b{font-family:var(--font-d);font-size:1.02rem;display:flex;justify-content:space-between;align-items:center}
+.wi b i{font-style:normal;font-family:var(--font-m);font-size:.72rem;color:var(--c)}
+.wi p{color:var(--muted);font-size:.9rem;margin-top:7px}
+.wi small{color:var(--faint);font-family:var(--font-m);font-size:.74rem;display:block;margin-top:11px;line-height:1.6}
+
+/* ---------- KANBAN ---------- */
+.board-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.board-tools label{font-family:var(--font-m);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:9px}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;font:inherit;font-size:.92rem;min-height:40px}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:start}
+@media(max-width:1180px){.board{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.board{grid-template-columns:1fr}}
+.col{background:rgba(12,17,27,.72);border:1px solid var(--line);border-radius:16px;padding:13px;min-height:120px;transition:.2s}
+.col.over{border-color:var(--cyan);background:rgba(34,211,238,.07)}
+.col-head{display:flex;align-items:center;gap:8px;padding:3px 4px 12px}
+.col-head b{font-family:var(--font-d);font-size:.9rem}
+.col-head .count{font-family:var(--font-m);font-size:.74rem;background:rgba(148,178,225,.13);border-radius:999px;padding:2px 9px;color:var(--muted)}
+.col-head .wip{margin-left:auto;font-family:var(--font-m);font-size:.7rem;color:var(--faint)}
+.col-head .wip.bad{color:#fff;background:var(--red);border-radius:999px;padding:2px 9px;font-weight:700}
+.kcard{background:linear-gradient(160deg,var(--panel3),var(--panel2));border:1px solid var(--line);border-left:4px solid var(--c);
+  border-radius:12px;padding:13px 13px 10px;margin-bottom:10px;cursor:grab}
+.kcard:active{cursor:grabbing}
+.kcard.dragging{opacity:.45}
+.kcard .id{font-family:var(--font-m);font-size:.7rem;color:var(--faint);display:flex;justify-content:space-between;gap:8px}
+.kcard .id em{font-style:normal;color:var(--c);font-weight:600}
+.kcard h4{font-size:.9rem;font-weight:600;line-height:1.4;margin:7px 0 11px;font-family:var(--font-b)}
+.kcard .foot{display:flex;align-items:center;gap:8px}
+.avatar{width:27px;height:27px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-m);font-size:.68rem;font-weight:700;color:#0a0e16;flex:none}
+.kcard .pts{font-family:var(--font-m);font-size:.74rem;color:var(--muted);border:1px solid var(--line2);border-radius:7px;padding:2px 7px}
+.kcard .prio{font-family:var(--font-m);font-size:.68rem;font-weight:700}
+.move{margin-left:auto;display:flex;gap:5px}
+.move button{width:36px;height:36px;border-radius:9px;border:1px solid var(--line2);color:var(--muted);font-size:1rem;line-height:1;transition:.15s}
+.move button:hover:not(:disabled){color:#04202a;background:var(--cyan);border-color:var(--cyan)}
+.move button:disabled{opacity:.28;cursor:default}
+.col .empty{color:var(--faint);font-size:.84rem;text-align:center;padding:16px 4px;border:1px dashed var(--line);border-radius:11px}
+.board-msg{font-family:var(--font-m);font-size:.84rem;color:var(--lime);min-height:1.4em;margin-top:12px}
+
+/* ---------- SPRINT ---------- */
+.sprint-days{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:900px){.sprint-days{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:540px){.sprint-days{grid-template-columns:repeat(2,1fr)}}
+.day{border:1px solid var(--line);border-radius:14px;padding:15px;background:var(--panel);text-align:left;transition:.18s;min-height:104px}
+.day:hover{border-color:var(--amber)}
+.day[aria-pressed="true"]{border-color:var(--amber);background:linear-gradient(160deg,#221b0c,var(--panel));box-shadow:0 0 0 1px var(--amber)}
+.day .d{font-family:var(--font-m);font-size:.72rem;font-weight:600;color:var(--amber)}
+.day b{display:block;font-family:var(--font-d);font-size:.9rem;margin-top:6px;line-height:1.3}
+.day small{color:var(--faint);font-size:.78rem;display:block;margin-top:4px;line-height:1.4}
+.chart-shell{position:relative;border:1px solid var(--line2);border-radius:20px;background:var(--panel);padding:24px}
+.chart-shell svg{width:100%;height:auto;display:block}
+.tooltip{position:absolute;pointer-events:none;background:#0a0f1a;border:1px solid var(--cyan);border-radius:11px;
+  padding:9px 13px;font-family:var(--font-m);font-size:.8rem;line-height:1.55;opacity:0;transition:opacity .15s;z-index:5;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:.86rem;color:var(--muted)}
+.legend i{display:inline-block;width:26px;height:3px;border-radius:3px;vertical-align:middle;margin-right:8px}
+.vel{display:flex;align-items:flex-end;gap:12px;height:170px;padding-top:10px}
+.vel div{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.vel .bar{width:100%;max-width:58px;border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,var(--cyan),rgba(34,211,238,.25));transition:height .8s ease}
+.vel .bar.avg{background:linear-gradient(180deg,var(--lime),rgba(163,230,53,.25))}
+.vel span{font-family:var(--font-m);font-size:.72rem;color:var(--faint);text-align:center;line-height:1.4}
+.vel b{font-family:var(--font-m);font-size:.86rem}
+input[type=range]{width:100%;accent-color:var(--cyan);height:36px}
+.cap-out{font-family:var(--font-d);font-size:2.4rem;font-weight:800;color:var(--lime);line-height:1}
+.slider-row{margin-bottom:14px}
+.slider-row label{display:flex;justify-content:space-between;font-size:.92rem;color:var(--muted);margin-bottom:2px}
+.slider-row label b{color:var(--text);font-family:var(--font-m)}
+
+/* ---------- RELEASE ---------- */
+.cicd{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:1080px){.cicd{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.cicd{grid-template-columns:repeat(2,1fr)}}
+.step{border:1px solid var(--line);border-radius:15px;padding:18px 16px;background:var(--panel);text-align:left;transition:.18s;position:relative}
+.step:hover{border-color:var(--lime)}
+.step[aria-pressed="true"]{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime);background:linear-gradient(160deg,#16210c,var(--panel))}
+.step .n{font-family:var(--font-m);font-size:.72rem;font-weight:600;color:var(--lime)}
+.step b{display:block;font-family:var(--font-d);font-size:.95rem;margin-top:7px;line-height:1.3}
+.step small{color:var(--faint);font-size:.79rem;display:block;margin-top:5px;line-height:1.45}
+.progress{height:12px;border-radius:99px;background:rgba(148,178,225,.13);overflow:hidden}
+.progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--lime));transition:width .45s ease}
+.check-item{display:flex;gap:13px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:13px;margin-bottom:9px;cursor:pointer;background:rgba(6,8,13,.35);transition:.15s}
+.check-item:hover{border-color:var(--line2)}
+.check-item input{width:21px;height:21px;accent-color:var(--lime);flex:none;margin-top:2px;cursor:pointer}
+.check-item span{color:var(--muted);font-size:.95rem}
+.check-item span b{color:var(--text);display:block;font-size:.97rem}
+.check-item.done span{opacity:.55;text-decoration:line-through}
+.semver{font-family:var(--font-m);font-size:clamp(2rem,6vw,3.2rem);font-weight:600;letter-spacing:.02em}
+.semver .maj{color:var(--red)}.semver .min{color:var(--amber)}.semver .pat{color:var(--lime)}
+.switch{position:relative;width:54px;height:30px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;border-radius:99px;background:rgba(148,178,225,.22);transition:.2s}
+.switch i::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked + i{background:var(--lime)}
+.switch input:checked + i::after{transform:translateX(24px)}
+.switch input:focus-visible + i{outline:2px solid var(--cyan);outline-offset:3px}
+.flag{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.flag:last-child{border-bottom:0}
+.flag div{flex:1}.flag b{display:block;font-size:.95rem}.flag small{color:var(--muted);font-size:.85rem}
+.flag .st{font-family:var(--font-m);font-size:.72rem;font-weight:700}
+
+/* ---------- QA / UX ---------- */
+.pyramid{display:flex;flex-direction:column;align-items:center;gap:7px}
+.pyr{border:0;color:#0a0e16;font-family:var(--font-d);font-weight:700;text-align:center;padding:17px 10px;transition:.18s;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
+.pyr small{display:block;font-family:var(--font-m);font-weight:500;font-size:.74rem;opacity:.75}
+.pyr:hover{filter:brightness(1.12)}
+.pyr[aria-pressed="true"]{outline:2px solid #fff;outline-offset:2px}
+.pyr.e2e{width:min(300px,72%);background:var(--pink)}
+.pyr.int{width:min(460px,88%);background:var(--amber)}
+.pyr.unit{width:min(620px,100%);background:var(--lime)}
+.heur{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+@media(max-width:1080px){.heur{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.heur{grid-template-columns:repeat(2,1fr)}}
+.heur div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
+.heur b{font-family:var(--font-m);color:var(--pink);font-size:.8rem}
+.heur span{font-weight:600;font-size:.92rem;display:block;margin:6px 0 4px;line-height:1.35}
+.heur small{color:var(--muted);font-size:.82rem;line-height:1.5;display:block}
+.ux-steps{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;margin-bottom:16px}
+@media(max-width:1080px){.ux-steps{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:620px){.ux-steps{grid-template-columns:repeat(2,1fr)}}
+.ux-step{border:1px solid var(--line);border-radius:14px;padding:16px 13px;background:var(--panel);text-align:left;transition:.18s}
+.ux-step:hover{border-color:var(--pink)}
+.ux-step[aria-pressed="true"]{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink);background:linear-gradient(160deg,#240d1a,var(--panel))}
+.ux-step .n{font-family:var(--font-m);font-size:.72rem;font-weight:600;color:var(--pink)}
+.ux-step b{display:block;font-family:var(--font-d);font-size:.88rem;margin-top:6px;line-height:1.3}
+
+/* ---------- RISCOS / TEMPLATES ---------- */
+.risk-wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:18px;align-items:start}
+@media(max-width:900px){.risk-wrap{grid-template-columns:1fr}}
+.matrix{display:grid;grid-template-columns:34px repeat(5,1fr);gap:5px}
+.matrix .axis{font-family:var(--font-m);font-size:.66rem;color:var(--faint);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3}
+.cell{aspect-ratio:1.25;border-radius:9px;position:relative;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;padding:4px}
+.cell.lo{background:rgba(163,230,53,.14)}.cell.md{background:rgba(251,191,36,.18)}.cell.hi{background:rgba(251,113,133,.24)}
+.risk-dot{width:30px;height:30px;border-radius:50%;background:#0a0e16;border:2px solid #fff;color:#fff;
+  font-family:var(--font-m);font-size:.72rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transition:.15s}
+.risk-dot:hover,.risk-dot.sel{background:var(--cyan);color:#04202a;transform:scale(1.15)}
+.risk-item{display:flex;gap:13px;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:13px;margin-bottom:9px;background:var(--panel);transition:.15s;align-items:flex-start}
+.risk-item:hover{border-color:var(--cyan)}
+.risk-item.sel{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+.risk-item .rn{width:30px;height:30px;border-radius:50%;border:2px solid var(--cyan);color:var(--cyan);font-family:var(--font-m);font-weight:700;font-size:.74rem;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.risk-item b{font-size:.95rem;display:block}
+.risk-item small{color:var(--muted);font-size:.86rem;display:block;margin-top:2px;line-height:1.5}
+pre{margin:0;background:#070b12;border:1px solid var(--line);border-radius:14px;padding:19px;overflow-x:auto;
+  font-family:var(--font-m);font-size:.83rem;line-height:1.75;color:#c4d4ea;white-space:pre-wrap;word-break:break-word}
+.copy-btn{font-family:var(--font-m);font-size:.78rem;font-weight:600;padding:9px 16px;border-radius:10px;border:1px solid var(--line2);color:var(--muted);transition:.15s}
+.copy-btn:hover{color:#04202a;background:var(--cyan);border-color:var(--cyan)}
+.rag{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:.76rem;font-weight:700;padding:5px 12px;border-radius:999px}
+/* overflow guards */
+nav{max-width:100vw}
+.nav-links{min-width:0;flex:1}
+.board{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1180px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.board{grid-template-columns:minmax(0,1fr)}}
+.grid>*,.stages>*,.cicd>*,.sprint-days>*,.ux-steps>*,.wi-grid>*,.invest>*,.heur>*,.detail-grid>*,.der-grid>*,.risk-wrap>*,.kpis>*,.col,.kcard{min-width:0}
+.kcard .foot{flex-wrap:wrap}
+.kcard h4{overflow-wrap:break-word}
+table{table-layout:fixed}
+td,th{overflow-wrap:anywhere}
+@media(max-width:560px){.card{padding:19px}td,th{padding:9px 7px}}
+footer{margin-top:110px;border-top:1px solid var(--line);padding:64px 0 calc(54px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:radial-gradient(800px 340px at 50% 120%,rgba(34,211,238,.13),transparent 65%),var(--bg2)}
+footer .big{font-family:var(--font-d);font-size:clamp(2.2rem,6vw,4rem);font-weight:800;line-height:1.08;max-width:820px}
+footer .big em{font-style:normal;color:var(--cyan)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent);margin:70px auto 0;max-width:1240px}
+</style>
+</head>
+<body>
+<nav aria-label="Seções do FLUXO">
+  <a class="logo" href="#topo">FLUXO<span>.</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#mapa">Mapa</a><a href="#stories">User Stories</a><a href="#der">DER</a>
+    <a href="#workitems">Work Items</a><a href="#board">Board</a><a href="#sprints">Sprints</a>
+    <a href="#releases">Releases</a><a href="#metodologia">Metodologia</a><a href="#qa">QA</a>
+    <a href="#ux">UX</a><a href="#riscos">Riscos</a><a href="#templates">Templates</a>
+  </div>
+</nav>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="hero" id="topo">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-eyebrow">
+      <span class="tag"><span class="dot" style="background:var(--cyan)"></span>Gestão de projetos</span>
+      <span class="tag"><span class="dot" style="background:var(--lime)"></span>Produto &amp; entrega ágil</span>
+      <span class="tag"><span class="dot" style="background:var(--violet)"></span>Estudo de portfólio</span>
+    </div>
+    <h1>FLUXO</h1>
+    <p class="hero-sub">Do discovery à entrega, <em>sem caixa-preta.</em></p>
+    <p class="hero-lead">O mapeamento completo de um sistema de gestão de projetos: como uma ideia vira user story,
+      como a story vira modelo de dados, work item, sprint, código revisado, teste, release e operação —
+      com responsáveis, artefatos e critérios de pronto em cada etapa.</p>
+    <div class="hero-cta">
+      <a class="btn solid" href="#mapa">Explorar o mapa do sistema ↓</a>
+      <a class="btn" href="#board">Mover cards no board</a>
+      <a class="btn" href="#der">Abrir o DER interativo</a>
+    </div>
+
+    <div class="pipe" aria-label="Pipeline resumido do sistema">
+      <div class="pipe-track" aria-hidden="true"><span class="pipe-pulse"></span></div>
+      <div class="pipe-nodes">
+        <div class="pipe-node" style="--c:var(--violet)"><i></i><b>Discovery</b><small>problema, pesquisa, oportunidade</small></div>
+        <div class="pipe-node" style="--c:var(--pink)"><i></i><b>UX &amp; Requisitos</b><small>personas, jornada, user stories</small></div>
+        <div class="pipe-node" style="--c:var(--blue)"><i></i><b>Arquitetura</b><small>DER, diagramas, decisões técnicas</small></div>
+        <div class="pipe-node" style="--c:var(--cyan)"><i></i><b>Sprints</b><small>backlog, planning, desenvolvimento</small></div>
+        <div class="pipe-node" style="--c:var(--lime)"><i></i><b>QA &amp; Homologação</b><small>testes, critérios de aceite, aceite do PO</small></div>
+        <div class="pipe-node" style="--c:var(--amber)"><i></i><b>Release &amp; Operação</b><small>deploy, métricas, retrospectiva</small></div>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpis">
+      <div class="kpi"><div class="v"><span data-count="12">0</span> <small>dias</small></div><div class="k">Lead time alvo</div><p>Do pedido registrado à entrega em produção, ponta a ponta.</p></div>
+      <div class="kpi"><div class="v"><span data-count="4">0</span> <small>dias</small></div><div class="k">Cycle time alvo</div><p>Do “comecei” ao “pronto” de um work item típico.</p></div>
+      <div class="kpi"><div class="v"><span data-count="18">0</span> <small>itens/sem</small></div><div class="k">Throughput</div><p>Itens concluídos por semana, média móvel de 4 semanas.</p></div>
+      <div class="kpi"><div class="v"><span data-count="94">0</span><small>%</small></div><div class="k">Entregas no prazo</div><p>Meta de previsibilidade das releases planejadas.</p></div>
+    </div>
+    <p class="hero-note"><b>Como ler este site:</b> cada seção é uma camada do mesmo sistema. Clique nas etapas, entidades,
+      cards e gráficos — tudo aqui é navegável e manipulável, como seria no produto real.</p>
+  </div>
+</header>
+
+<main>
+<!-- ============ 1. MAPA ============ -->
+<section id="mapa"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num">01</span><h2>Mapa do sistema:<br>a jornada ponta a ponta</h2></div>
+  <p class="sec-lead reveal">Doze etapas ligam o problema do usuário ao software em operação. Clique em qualquer etapa para ver
+    objetivo, entradas, artefatos de saída, responsáveis e os critérios de <b>Definition of Ready</b> (pronto para começar)
+    e <b>Definition of Done</b> (pronto de verdade).</p>
+  <div class="stages" id="stages" role="group" aria-label="Etapas da jornada"></div>
+  <div class="detail reveal" id="stageDetail" aria-live="polite"></div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ============ 2. USER STORIES ============ -->
+<section id="stories"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num v">02</span><h2>User stories:<br>do épico à tarefa</h2></div>
+  <p class="sec-lead reveal">Requisito bom não é lista de telas: é valor para uma pessoa, fatiado em pedaços entregáveis.
+    A hierarquia abaixo organiza o escopo do maior para o menor — e cada nível responde a uma pergunta diferente.</p>
+
+  <div class="hier reveal">
+    <div class="h"><span class="tag" style="color:var(--violet)">ÉPICO</span><b style="margin-top:9px">“Por que existimos?”</b><small>Objetivo de negócio amplo. Ex.: “Permitir compra online completa”. Dura meses, vira várias features.</small></div>
+    <div class="sep" aria-hidden="true">→</div>
+    <div class="h"><span class="tag" style="color:var(--blue)">FEATURE</span><b style="margin-top:9px">“O que o produto ganha?”</b><small>Capacidade entregável. Ex.: “Checkout com Pix”. Cabe em 1–3 sprints.</small></div>
+    <div class="sep" aria-hidden="true">→</div>
+    <div class="h"><span class="tag" style="color:var(--cyan)">USER STORY</span><b style="margin-top:9px">“Quem ganha o quê?”</b><small>Valor para uma persona, com critérios de aceite testáveis. Cabe em uma sprint.</small></div>
+    <div class="sep" aria-hidden="true">→</div>
+    <div class="h"><span class="tag" style="color:var(--lime)">TASK</span><b style="margin-top:9px">“Como construímos?”</b><small>Passo técnico da story: endpoint, tela, migração, teste. Horas ou 1–2 dias.</small></div>
+  </div>
+
+  <div class="template-box reveal">
+    <p class="mini-h">Template da user story</p>
+    <p class="t">Como <span>[persona]</span>, quero <span>[ação / capacidade]</span>, para <span>[valor / resultado]</span>.</p>
+    <p style="color:var(--muted);margin-top:12px;font-size:.95rem">A terceira parte é a mais importante: se ninguém sabe o “para quê”,
+      qualquer solução serve — e o time constrói a errada com capricho.</p>
+  </div>
+
+  <div class="chip-row" id="storyTabs" role="group" aria-label="Exemplos de user stories" style="margin-bottom:16px"></div>
+  <div class="story-card reveal" id="storyDetail" aria-live="polite"></div>
+
+  <h3 style="font-size:1.45rem;margin:44px 0 6px">INVEST: o teste de qualidade da story</h3>
+  <p style="color:var(--muted);max-width:720px">Antes de entrar numa sprint, a story passa por seis perguntas. Se falhar em alguma,
+    ela volta para refinamento — não para o board.</p>
+  <div class="invest reveal">
+    <div><b>I</b><span>Independente</span><small>Pode ser entregue sem esperar outra story.</small></div>
+    <div><b>N</b><span>Negociável</span><small>Descreve o quê e o porquê; o como é conversa do time.</small></div>
+    <div><b>V</b><span>Valiosa</span><small>Gera valor visível para usuário ou negócio.</small></div>
+    <div><b>E</b><span>Estimável</span><small>O time entende o suficiente para estimar o esforço.</small></div>
+    <div><b>S</b><span>Small (pequena)</span><small>Cabe em poucos dias de trabalho.</small></div>
+    <div><b>T</b><span>Testável</span><small>Critérios de aceite verificáveis, sem ambiguidade.</small></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card reveal">
+      <p class="mini-h">Story points · escala de Fibonacci</p>
+      <h3>Estimativa relativa, não relógio</h3>
+      <p>Points medem <b style="color:var(--text)">complexidade + esforço + incerteza</b> em relação a uma story de referência —
+        nunca horas disfarçadas. Clique num valor para ver quando ele costuma ser usado:</p>
+      <div class="points" id="points"></div>
+      <p id="pointHint" style="margin-top:14px;color:var(--lime);font-size:.94rem;min-height:2.6em"></p>
+    </div>
+    <div class="card reveal">
+      <p class="mini-h">Refinamento · Definition of Ready</p>
+      <h3>Só entra na sprint quem está pronta</h3>
+      <ul class="check-list">
+        <li>Persona, ação e valor escritos no template</li>
+        <li>Critérios de aceite em Dado / Quando / Então</li>
+        <li>Protótipo ou wireframe anexado (quando há tela)</li>
+        <li>Dependências e riscos mapeados</li>
+        <li>Estimada pelo time e fatiada se passar de 8 points</li>
+        <li>Prioridade definida pelo PO no backlog ordenado</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ============ 3. DER ============ -->
+<section id="der"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num">03</span><h2>DER e diagramas:<br>o sistema por dentro</h2></div>
+  <p class="sec-lead reveal">O diagrama entidade-relacionamento do próprio sistema de gestão: quem se liga a quem, com que
+    cardinalidade. Clique numa entidade — no diagrama ou nos botões — para inspecionar atributos, chaves primárias (PK)
+    e estrangeiras (FK).</p>
+
+  <div class="der-shell reveal">
+    <svg id="derSvg" viewBox="0 0 1240 624" role="group" aria-label="Diagrama entidade-relacionamento interativo"></svg>
+  </div>
+  <div class="chip-row" id="entChips" style="margin-top:14px" role="group" aria-label="Entidades do DER"></div>
+
+  <div class="der-grid">
+    <div class="card reveal" id="entDetail" aria-live="polite" style="padding:26px"></div>
+    <div class="card reveal">
+      <p class="mini-h">Relacionamentos</p>
+      <h3>Cardinalidades do modelo</h3>
+      <ul class="arrow-list" id="relList"></ul>
+      <p style="margin-top:14px;font-size:.9rem">Regra prática: <b style="color:var(--text)">1:N</b> vira FK no lado N;
+        <b style="color:var(--text)">N:N</b> vira tabela associativa com as duas FKs — como <span class="mono">sprint_work_items</span>.</p>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card reveal">
+      <p class="mini-h">Diagrama de estados</p>
+      <h3>Ciclo de vida do work item</h3>
+      <p style="margin-bottom:16px">Estados possíveis e o caminho feliz. Voltar também é permitido — mas toda volta exige motivo registrado.</p>
+      <div class="flow-states">
+        <span class="state" style="--c:var(--faint)">Backlog</span><span class="sep">→</span>
+        <span class="state" style="--c:var(--blue)">To Do</span><span class="sep">→</span>
+        <span class="state" style="--c:var(--cyan)">Doing</span><span class="sep">→</span>
+        <span class="state" style="--c:var(--violet)">Code Review</span><span class="sep">→</span>
+        <span class="state" style="--c:var(--amber)">QA</span><span class="sep">→</span>
+        <span class="state" style="--c:var(--lime)">Done</span>
+      </div>
+      <ul class="arrow-list" style="margin-top:18px">
+        <li><b style="color:var(--text)">Bloqueado</b> é uma flag, não um estado: o item continua na coluna, com o impedimento visível.</li>
+        <li>QA reprovou → volta para <b style="color:var(--text)">Doing</b> com bug vinculado.</li>
+        <li>Cancelado exige justificativa do PO e sai das métricas de throughput.</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <p class="mini-h">Diagrama de sequência simplificado</p>
+      <h3>Da ideia à release, quem fala com quem</h3>
+      <div class="seq">
+        <div class="seq-row"><span class="who">PO → Backlog</span><p>Registra a story com valor e critérios de aceite; ordena por prioridade.</p></div>
+        <div class="seq-row"><span class="who">Time → Sprint</span><p>Na planning, puxa itens até a capacity e define a <b>meta da sprint</b>.</p></div>
+        <div class="seq-row"><span class="who">Dev → Repositório</span><p>Implementa em branch, abre PR ligado ao work item, CI roda os testes.</p></div>
+        <div class="seq-row"><span class="who">QA → Homologação</span><p>Executa casos de teste e exploratório; aprova ou devolve com evidência.</p></div>
+        <div class="seq-row"><span class="who">PO → Release</span><p>Aceita o incremento na review; deploy com feature flag e monitoramento.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:16px">
+    <p class="mini-h">Arquitetura em camadas</p>
+    <h3>Onde cada responsabilidade mora</h3>
+    <div class="grid g4" style="margin-top:14px">
+      <div><span class="tag" style="color:var(--pink)">APRESENTAÇÃO</span><p style="margin-top:10px">Web app responsivo, design system, acessibilidade WCAG. Consome a API, não conhece o banco.</p></div>
+      <div><span class="tag" style="color:var(--cyan)">APLICAÇÃO / API</span><p style="margin-top:10px">Regras de negócio: transições de estado, WIP, permissões, cálculo de métricas ágeis.</p></div>
+      <div><span class="tag" style="color:var(--violet)">DOMÍNIO</span><p style="margin-top:10px">Entidades do DER e suas invariantes: uma story não fecha sem critérios de aceite.</p></div>
+      <div><span class="tag" style="color:var(--lime)">INFRAESTRUTURA</span><p style="margin-top:10px">Banco relacional, filas de notificação, storage de anexos, observabilidade e CI/CD.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ============ 4. WORK ITEMS ============ -->
+<section id="workitems"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num l">04</span><h2>Work items:<br>as peças do trabalho</h2></div>
+  <p class="sec-lead reveal">Tudo que o time faz vira um item rastreável, com tipo, dono, estimativa e estado. Sete tipos cobrem
+    do objetivo de negócio ao defeito — cada um com uma pergunta que precisa responder.</p>
+  <div class="wi-grid reveal" id="wiGrid"></div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card reveal" style="padding:8px 22px">
+      <table class="stack">
+        <thead><tr><th>Campo</th><th>Para quê</th><th>Regra</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Campo">id</td><td data-l="Para quê">Referência única (FLX-123)</td><td data-l="Regra">Imutável, aparece no commit e no PR</td></tr>
+          <tr><td data-l="Campo">título</td><td data-l="Para quê">Leitura rápida no board</td><td data-l="Regra">Verbo + objeto, sem sigla interna</td></tr>
+          <tr><td data-l="Campo">responsável</td><td data-l="Para quê">Um dono por vez</td><td data-l="Regra">Sem dono = não entra em Doing</td></tr>
+          <tr><td data-l="Campo">prioridade</td><td data-l="Para quê">Ordem de ataque</td><td data-l="Regra">Crítica / Alta / Média / Baixa, definida pelo PO</td></tr>
+          <tr><td data-l="Campo">estimativa</td><td data-l="Para quê">Previsibilidade</td><td data-l="Regra">Story points (Fibonacci) ou horas p/ tasks</td></tr>
+          <tr><td data-l="Campo">sprint</td><td data-l="Para quê">Janela de entrega</td><td data-l="Regra">Vazia enquanto está no backlog</td></tr>
+          <tr><td data-l="Campo">status</td><td data-l="Para quê">Estado no fluxo</td><td data-l="Regra">Transições validadas pelo sistema</td></tr>
+          <tr><td data-l="Campo">critérios de aceite</td><td data-l="Para quê">Definição de pronto</td><td data-l="Regra">Obrigatórios em stories e bugs</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card reveal">
+      <p class="mini-h">Regras de transição</p>
+      <h3>O fluxo tem porteiros</h3>
+      <ul class="check-list">
+        <li><b style="color:var(--text)">Backlog → To Do:</b> passou no Definition of Ready e foi priorizado.</li>
+        <li><b style="color:var(--text)">To Do → Doing:</b> tem responsável e respeita o limite de WIP da coluna.</li>
+        <li><b style="color:var(--text)">Doing → Code Review:</b> PR aberto, CI verde, vinculado ao item.</li>
+        <li><b style="color:var(--text)">Code Review → QA:</b> aprovado por pelo menos uma pessoa, sem comentários abertos.</li>
+        <li><b style="color:var(--text)">QA → Done:</b> critérios de aceite verificados e aceite do PO registrado.</li>
+        <li><b style="color:var(--text)">Qualquer volta:</b> exige comentário com o motivo — o histórico é a memória do time.</li>
+      </ul>
+      <p style="margin-top:14px;font-size:.92rem">Hierarquia: Épico ⊃ Feature ⊃ Story ⊃ Task. Bug e Spike podem nascer soltos,
+        mas ganham pai assim que o contexto aparece. Test Case sempre aponta para a story que protege.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ============ 5. BOARD ============ -->
+<section id="board"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num">05</span><h2>Board Kanban:<br>o trabalho, visível</h2></div>
+  <p class="sec-lead reveal">Arraste os cards ou use as setas para movê-los entre colunas. Repare nos <b>limites de WIP</b>:
+    quando Doing, Code Review ou QA estouram o limite, a coluna acusa — trabalho em andamento demais é fila disfarçada.
+    Filtre por tipo ou responsável para enxergar o seu recorte.</p>
+
+  <div class="board-tools reveal">
+    <label>Tipo <select id="filterType" aria-label="Filtrar por tipo"></select></label>
+    <label>Responsável <select id="filterWho" aria-label="Filtrar por responsável"></select></label>
+    <button class="chip" id="boardReset" type="button">↺ Restaurar board</button>
+    <span class="tag" id="boardSummary"></span>
+  </div>
+  <div class="board reveal" id="boardEl" aria-label="Board Kanban interativo"></div>
+  <p class="board-msg" id="boardMsg" aria-live="polite"></p>
+
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card reveal"><p class="mini-h">Limite de WIP</p><h3>Terminar &gt; começar</h3>
+      <p>Limitar o trabalho em andamento encurta o cycle time e expõe gargalos. Se QA vive no limite, o problema não é “falta de QA” — é lote grande demais chegando de uma vez.</p></div>
+    <div class="card reveal"><p class="mini-h">Pull, não push</p><h3>Quem tem capacidade, puxa</h3>
+      <p>Ninguém “empurra” tarefa para a próxima coluna: a pessoa livre puxa o item mais prioritário. É o que mantém o fluxo fluindo sem gerente de tráfego.</p></div>
+    <div class="card reveal"><p class="mini-h">Daily no board</p><h3>Da direita para a esquerda</h3>
+      <p>A daily percorre o board do Done para o To Do: primeiro o que está quase pronto, depois o que travou. Status vira conversa sobre fluxo, não relatório individual.</p></div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ============ 6. SPRINTS ============ -->
+<section id="sprints"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num a">06</span><h2>Sprints:<br>duas semanas, um incremento</h2></div>
+  <p class="sec-lead reveal">A sprint é uma caixa de tempo com uma meta: ao final, existe software funcionando e demonstrável.
+    Clique nos dias para ver o ritmo do ciclo e passe o cursor (ou toque) no burndown para ler os números.</p>
+
+  <div class="sprint-days reveal" id="sprintDays" role="group" aria-label="Dias da sprint"></div>
+  <div class="card reveal" id="dayDetail" aria-live="polite" style="margin-bottom:16px"></div>
+
+  <div class="grid g2" style="align-items:start">
+    <div class="chart-shell reveal">
+      <p class="mini-h">Burndown da sprint atual</p>
+      <h3 style="margin-bottom:6px">Trabalho restante, dia a dia</h3>
+      <p style="color:var(--muted);font-size:.93rem;margin-bottom:14px">64 story points comprometidos. A linha real conta a história:
+        platô no meio = impedimento; queda brusca no fim = itens fechados em lote (sinal de alerta).</p>
+      <svg id="burndown" viewBox="0 0 640 360" role="img" aria-label="Gráfico burndown: trabalho restante caindo de 64 para 6 pontos em 10 dias"></svg>
+      <div class="tooltip" id="burnTip"></div>
+      <div class="legend">
+        <span><i style="background:var(--cyan)"></i>Restante real</span>
+        <span><i style="background:var(--faint)"></i>Ritmo ideal</span>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:16px">
+      <div class="card reveal">
+        <p class="mini-h">Velocity · últimas 6 sprints</p>
+        <h3>Previsibilidade vem do histórico</h3>
+        <div class="vel" id="velocity"></div>
+        <p style="margin-top:12px;font-size:.92rem">Média de <b style="color:var(--lime)">52 points</b> por sprint. A próxima planning
+          compromete perto disso — velocity é termômetro do time, nunca meta individual.</p>
+      </div>
+      <div class="card reveal">
+        <p class="mini-h">Capacity · simulador</p>
+        <h3>Quanto cabe na próxima sprint?</h3>
+        <div class="slider-row"><label>Pessoas no time <b id="capTeamV">6</b></label>
+          <input type="range" id="capTeam" min="2" max="12" value="6" aria-label="Pessoas no time"></div>
+        <div class="slider-row"><label>Dias úteis da sprint <b id="capDaysV">10</b></label>
+          <input type="range" id="capDays" min="5" max="15" value="10" aria-label="Dias úteis da sprint"></div>
+        <div class="slider-row"><label>Fator de foco (reuniões, suporte, imprevistos) <b id="capFocusV">70%</b></label>
+          <input type="range" id="capFocus" min="40" max="95" value="70" aria-label="Fator de foco em porcentagem"></div>
+        <div style="display:flex;align-items:baseline;gap:14px;margin-top:6px">
+          <span class="cap-out" id="capOut">42</span>
+          <p style="color:var(--muted);font-size:.93rem">dias-pessoa focados ≈ <b style="color:var(--text)" id="capPts">50 points</b> de compromisso saudável
+          (calibrado pela velocity média do time).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-size:1.45rem;margin:44px 0 16px">As cerimônias — e para que cada uma existe</h3>
+  <div class="card reveal" style="padding:8px 22px">
+    <table class="stack">
+      <thead><tr><th>Cerimônia</th><th>Quando / duração</th><th>Quem participa</th><th>Saída esperada</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Cerimônia">Sprint Planning</td><td data-l="Quando">Dia 1 · até 4h</td><td data-l="Quem">Time todo + PO</td><td data-l="Saída">Meta da sprint + backlog da sprint comprometido</td></tr>
+        <tr><td data-l="Cerimônia">Daily Scrum</td><td data-l="Quando">Todo dia · 15 min</td><td data-l="Quem">Time de desenvolvimento</td><td data-l="Saída">Plano do dia e impedimentos expostos</td></tr>
+        <tr><td data-l="Cerimônia">Refinement</td><td data-l="Quando">Meio da sprint · 1–2h</td><td data-l="Quem">PO, Dev, QA, UX</td><td data-l="Saída">Stories futuras prontas (DoR) e estimadas</td></tr>
+        <tr><td data-l="Cerimônia">Sprint Review</td><td data-l="Quando">Último dia · 1–2h</td><td data-l="Quem">Time + stakeholders</td><td data-l="Saída">Incremento demonstrado, feedback e aceite</td></tr>
+        <tr><td data-l="Cerimônia">Retrospectiva</td><td data-l="Quando">Último dia · 1–1,5h</td><td data-l="Quem">Time todo</td><td data-l="Saída">1–2 melhorias de processo com dono e prazo</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="template-box reveal" style="margin-top:16px">
+    <p class="mini-h">Meta da sprint · exemplo</p>
+    <p class="t">“Permitir que a cliente conclua a compra com Pix sem sair do checkout — <span>reduzindo o abandono em 15%</span>.”</p>
+    <p style="color:var(--muted);margin-top:10px;font-size:.94rem">Meta boa é resultado, não lista de tarefas. Se um item cai, a meta ainda pode ser atingida por outro caminho.</p>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ============ 7. RELEASES ============ -->
+<section id="releases"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num l">07</span><h2>Entregas e releases:<br>do commit à produção</h2></div>
+  <p class="sec-lead reveal">Entregar não é “subir no servidor”: é uma esteira automatizada com portões de qualidade,
+    ambientes separados e um plano de volta. Clique nas etapas do pipeline e monte o checklist de go-live.</p>
+
+  <div class="cicd reveal" id="cicd" role="group" aria-label="Etapas do pipeline CI/CD"></div>
+  <div class="card reveal" id="cicdDetail" aria-live="polite" style="margin-bottom:16px"></div>
+
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="card reveal"><span class="tag" style="color:var(--blue)">DEV</span><h3 style="margin-top:12px">Desenvolvimento</h3>
+      <p>Ambiente do time, dados sintéticos, deploy a cada merge na branch principal. Quebrou aqui? Ótimo — é para isso que ele existe.</p></div>
+    <div class="card reveal"><span class="tag" style="color:var(--amber)">HOMOLOGAÇÃO</span><h3 style="margin-top:12px">Staging / QA</h3>
+      <p>Espelho da produção: mesma infraestrutura, dados anonimizados. É onde QA e PO validam a release candidata.</p></div>
+    <div class="card reveal"><span class="tag" style="color:var(--lime)">PRODUÇÃO</span><h3 style="margin-top:12px">Usuários reais</h3>
+      <p>Deploy gradual (canary), feature flags, monitoramento e alertas. Mudança aqui é evento registrado, nunca improviso.</p></div>
+  </div>
+
+  <div class="grid g2" style="align-items:start">
+    <div class="card reveal">
+      <p class="mini-h">Checklist de go-live</p>
+      <h3>Marque conforme a release avança</h3>
+      <div style="display:flex;align-items:center;gap:14px;margin:16px 0 18px">
+        <div class="progress" style="flex:1"><i id="goBar"></i></div>
+        <span class="mono" id="goPct" style="font-weight:700;color:var(--lime)">0%</span>
+      </div>
+      <div id="goList"></div>
+      <p id="goMsg" style="font-family:var(--font-m);font-size:.86rem;color:var(--lime);min-height:1.4em;margin-top:8px" aria-live="polite"></p>
+    </div>
+
+    <div style="display:grid;gap:16px">
+      <div class="card reveal">
+        <p class="mini-h">Versionamento semântico · MAJOR.MINOR.PATCH</p>
+        <div class="semver" aria-live="polite">v<span class="maj" id="svMaj">2</span>.<span class="min" id="svMin">4</span>.<span class="pat" id="svPat">1</span></div>
+        <p style="margin:10px 0 16px">Clique para simular o próximo lançamento:</p>
+        <div class="chip-row">
+          <button class="chip" type="button" data-bump="major">MAJOR · quebra compatibilidade</button>
+          <button class="chip" type="button" data-bump="minor">MINOR · feature nova</button>
+          <button class="chip" type="button" data-bump="patch">PATCH · correção</button>
+        </div>
+        <p id="svHint" style="margin-top:14px;color:var(--muted);font-size:.93rem;min-height:2.8em"></p>
+      </div>
+      <div class="card reveal">
+        <p class="mini-h">Feature flags</p>
+        <h3>Ligar e desligar sem deploy</h3>
+        <div id="flags"></div>
+      </div>
+      <div class="card reveal">
+        <p class="mini-h">Plano de rollback</p>
+        <h3>Se der errado, volta em minutos</h3>
+        <ul class="arrow-list">
+          <li>Gatilho objetivo: erro 5xx acima de 2% ou latência p95 dobrando por 10 min.</li>
+          <li>Primeiro passo: desligar a feature flag — sem novo deploy.</li>
+          <li>Se persistir: reverter para a versão anterior (artefato imutável já publicado).</li>
+          <li>Banco: migrações sempre retrocompatíveis (expand → migrate → contract).</li>
+          <li>Comunicação: status page + canal de incidentes, com dono nomeado.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:16px">
+    <p class="mini-h">Changelog · v2.5.0 — exemplo</p>
+    <div class="grid g3" style="margin-top:12px">
+      <div><span class="tag" style="color:var(--lime)">NOVO</span><ul class="arrow-list" style="margin-top:10px">
+        <li>Checkout com Pix e QR code dinâmico</li><li>Relatório de throughput por equipe</li></ul></div>
+      <div><span class="tag" style="color:var(--cyan)">MELHORADO</span><ul class="arrow-list" style="margin-top:10px">
+        <li>Board carrega 40% mais rápido</li><li>Filtros persistem entre sessões</li></ul></div>
+      <div><span class="tag" style="color:var(--red)">CORRIGIDO</span><ul class="arrow-list" style="margin-top:10px">
+        <li>Card duplicava ao arrastar entre colunas</li><li>Burndown ignorava itens cancelados</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ============ 8. METODOLOGIA ============ -->
+<section id="metodologia"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num v">08</span><h2>Metodologia ágil:<br>Scrum, Kanban ou Scrumban?</h2></div>
+  <p class="sec-lead reveal">Método não é religião: é ferramenta escolhida pelo tipo de trabalho. Produto com roadmap pede cadência;
+    suporte com demanda imprevisível pede fluxo contínuo. Muita equipe madura mistura os dois.</p>
+
+  <div class="card reveal" style="padding:8px 22px;margin-bottom:16px">
+    <table class="stack">
+      <thead><tr><th>Critério</th><th>Scrum</th><th>Kanban</th><th>Scrumban</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Critério">Cadência</td><td data-l="Scrum">Sprints fixas (1–4 semanas)</td><td data-l="Kanban">Fluxo contínuo, sem iterações</td><td data-l="Scrumban">Fluxo contínuo + cerimônias sob demanda</td></tr>
+        <tr><td data-l="Critério">Compromisso</td><td data-l="Scrum">Meta e escopo da sprint</td><td data-l="Kanban">Limites de WIP por coluna</td><td data-l="Scrumban">WIP + planejamento por gatilho (fila baixa)</td></tr>
+        <tr><td data-l="Critério">Papéis</td><td data-l="Scrum">PO, Scrum Master, Time</td><td data-l="Kanban">Papéis atuais da organização</td><td data-l="Scrumban">PO + facilitador, sem rigidez</td></tr>
+        <tr><td data-l="Critério">Mudanças</td><td data-l="Scrum">Entram na próxima sprint</td><td data-l="Kanban">Entram assim que há capacidade</td><td data-l="Scrumban">Priorizadas continuamente</td></tr>
+        <tr><td data-l="Critério">Métricas-chave</td><td data-l="Scrum">Velocity, burndown, meta atingida</td><td data-l="Kanban">Lead/cycle time, throughput, WIP</td><td data-l="Scrumban">As duas famílias</td></tr>
+        <tr><td data-l="Critério">Ideal para</td><td data-l="Scrum">Produto novo, entregas planejáveis</td><td data-l="Kanban">Suporte, operações, manutenção</td><td data-l="Scrumban">Produto maduro com demanda mista</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="card reveal"><span class="tag" style="color:var(--cyan)">PRODUCT OWNER</span><h3 style="margin-top:12px">Dono do “o quê” e do “por quê”</h3>
+      <p>Ordena o backlog, escreve valor e critérios, aceita (ou não) o incremento. Uma pessoa, uma fila, uma prioridade por vez.</p></div>
+    <div class="card reveal"><span class="tag" style="color:var(--violet)">SCRUM MASTER</span><h3 style="margin-top:12px">Guardião do processo</h3>
+      <p>Remove impedimentos, facilita cerimônias, protege o time de interrupções e ensina o método até ele virar hábito.</p></div>
+    <div class="card reveal"><span class="tag" style="color:var(--lime)">TIME</span><h3 style="margin-top:12px">Dev + QA + UX, juntos</h3>
+      <p>Auto-organizado e multifuncional: estima, constrói, testa e responde pela qualidade. Sem “jogar por cima do muro”.</p></div>
+  </div>
+
+  <div class="grid g2" style="align-items:start">
+    <div class="card reveal" style="padding:8px 22px">
+      <p class="mini-h" style="margin-top:16px">Matriz RACI</p>
+      <table class="stack">
+        <thead><tr><th>Atividade</th><th>PO</th><th>SM</th><th>Dev</th><th>QA</th><th>UX</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Atividade">Priorizar backlog</td><td data-l="PO"><b style="color:var(--cyan)">A</b></td><td data-l="SM">C</td><td data-l="Dev">C</td><td data-l="QA">C</td><td data-l="UX">C</td></tr>
+          <tr><td data-l="Atividade">Escrever critérios de aceite</td><td data-l="PO"><b style="color:var(--cyan)">R</b></td><td data-l="SM">I</td><td data-l="Dev">C</td><td data-l="QA">C</td><td data-l="UX">C</td></tr>
+          <tr><td data-l="Atividade">Estimar stories</td><td data-l="PO">C</td><td data-l="SM">C</td><td data-l="Dev"><b style="color:var(--cyan)">R</b></td><td data-l="QA"><b style="color:var(--cyan)">R</b></td><td data-l="UX">C</td></tr>
+          <tr><td data-l="Atividade">Aprovar design / protótipo</td><td data-l="PO"><b style="color:var(--cyan)">A</b></td><td data-l="SM">I</td><td data-l="Dev">C</td><td data-l="QA">I</td><td data-l="UX"><b style="color:var(--cyan)">R</b></td></tr>
+          <tr><td data-l="Atividade">Liberar release</td><td data-l="PO"><b style="color:var(--cyan)">A</b></td><td data-l="SM">I</td><td data-l="Dev"><b style="color:var(--cyan)">R</b></td><td data-l="QA"><b style="color:var(--cyan)">R</b></td><td data-l="UX">I</td></tr>
+          <tr><td data-l="Atividade">Remover impedimento</td><td data-l="PO">C</td><td data-l="SM"><b style="color:var(--cyan)">R</b></td><td data-l="Dev">C</td><td data-l="QA">C</td><td data-l="UX">C</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.86rem;padding:12px 0 16px"><b style="color:var(--text)">R</b> executa · <b style="color:var(--text)">A</b> aprova/responde · <b style="color:var(--text)">C</b> consultado · <b style="color:var(--text)">I</b> informado. Cada atividade tem exatamente um A.</p>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="card reveal"><h3>Lead time</h3><p>Pedido → entrega. Mede a experiência de quem espera. <span class="mono" style="color:var(--cyan)">entrega − criação</span></p></div>
+      <div class="card reveal"><h3>Cycle time</h3><p>Início do trabalho → pronto. Mede a eficiência do fluxo interno. <span class="mono" style="color:var(--cyan)">done − doing</span></p></div>
+      <div class="card reveal"><h3>Throughput &amp; WIP</h3><p>Itens concluídos por período e itens em andamento agora. Pela Lei de Little: <span class="mono" style="color:var(--cyan)">lead time = WIP ÷ throughput</span> — quer entregar mais rápido? Comece menos coisas.</p></div>
+      <div class="card reveal"><h3>Burndown / burnup</h3><p>Burndown mostra o que falta na sprint; burnup mostra o progresso acumulado contra o escopo total — melhor para enxergar mudança de escopo.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ============ 9. QA ============ -->
+<section id="qa"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num">09</span><h2>QA e testes:<br>qualidade desde o início</h2></div>
+  <p class="sec-lead reveal">Qualidade não é uma fase no fim — é responsabilidade do time inteiro, com o QA como especialista
+    e multiplicador (shift-left: testar cedo, quando corrigir é barato). Clique nas camadas da pirâmide.</p>
+
+  <div class="grid g2" style="align-items:start;margin-bottom:16px">
+    <div class="card reveal">
+      <p class="mini-h">Pirâmide de testes</p>
+      <div class="pyramid" id="pyramid">
+        <button class="pyr e2e" type="button" data-pyr="e2e" aria-pressed="false">E2E<small>poucos · lentos · caros</small></button>
+        <button class="pyr int" type="button" data-pyr="int" aria-pressed="false">Integração<small>contratos entre serviços</small></button>
+        <button class="pyr unit" type="button" data-pyr="unit" aria-pressed="true">Unitários<small>muitos · rápidos · baratos</small></button>
+      </div>
+      <div id="pyrDetail" aria-live="polite" style="margin-top:18px"></div>
+    </div>
+    <div class="grid g2" style="gap:12px">
+      <div class="card reveal"><h3>Funcional</h3><p>O sistema faz o que os critérios de aceite mandam? Caixa-preta, guiado pela story.</p></div>
+      <div class="card reveal"><h3>Regressão</h3><p>O que funcionava continua funcionando? Suíte automatizada roda a cada PR.</p></div>
+      <div class="card reveal"><h3>Performance</h3><p>Carga, estresse e latência p95 sob pico simulado — antes do pico real.</p></div>
+      <div class="card reveal"><h3>Segurança</h3><p>Autenticação, autorização, injeção, dados sensíveis. OWASP como roteiro mínimo.</p></div>
+      <div class="card reveal"><h3>Acessibilidade</h3><p>Teclado, leitor de tela, contraste e foco — WCAG 2.2 AA como critério de aceite.</p></div>
+      <div class="card reveal"><h3>Exploratório</h3><p>Sessões livres com carta de teste: onde a automação não imagina, o humano tropeça.</p></div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="align-items:start">
+    <div class="card reveal" style="padding:8px 22px">
+      <p class="mini-h" style="margin-top:16px">Caso de teste · CT-042</p>
+      <table class="stack">
+        <tbody>
+          <tr><td data-l="Campo">Objetivo</td><td data-l="Valor">Validar pagamento via Pix no checkout</td></tr>
+          <tr><td data-l="Campo">Pré-condições</td><td data-l="Valor">Usuária logada, carrinho com 1 item, flag pix_checkout ligada</td></tr>
+          <tr><td data-l="Campo">Passos</td><td data-l="Valor">1. Abrir checkout → 2. Selecionar Pix → 3. Confirmar → 4. Simular pagamento aprovado</td></tr>
+          <tr><td data-l="Campo">Resultado esperado</td><td data-l="Valor">Pedido criado com status “pago”, e-mail de confirmação enviado, estoque baixado</td></tr>
+          <tr><td data-l="Campo">Prioridade / tipo</td><td data-l="Valor">Alta · funcional + regressão automatizada (E2E)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.88rem;padding:12px 0 16px">Todo caso de teste aponta para a story que protege — no DER, é a relação
+        <span class="mono">UserStory 1:N CasoDeTeste</span>.</p>
+    </div>
+    <div style="display:grid;gap:16px">
+      <div class="card reveal">
+        <p class="mini-h">Ciclo de vida do bug</p>
+        <div class="flow-states">
+          <span class="state" style="--c:var(--red)">Novo</span><span class="sep">→</span>
+          <span class="state" style="--c:var(--amber)">Triado</span><span class="sep">→</span>
+          <span class="state" style="--c:var(--cyan)">Em correção</span><span class="sep">→</span>
+          <span class="state" style="--c:var(--violet)">Reteste</span><span class="sep">→</span>
+          <span class="state" style="--c:var(--lime)">Fechado</span>
+        </div>
+        <p style="margin-top:14px">Bug bom tem: passos para reproduzir, esperado × obtido, evidência (print/vídeo/log),
+          ambiente e severidade. Sem reprodução, não há correção — há chute.</p>
+      </div>
+      <div class="grid g2">
+        <div class="card reveal"><p class="mini-h">Critérios de entrada</p>
+          <ul class="check-list"><li>Build estável em homologação</li><li>Critérios de aceite definidos</li><li>Dados de teste preparados</li></ul></div>
+        <div class="card reveal"><p class="mini-h">Critérios de saída</p>
+          <ul class="check-list"><li>Zero bug crítico/alto aberto</li><li>Regressão automatizada verde</li><li>Cobertura das áreas críticas ≥ 80%</li></ul></div>
+      </div>
+      <div class="card reveal"><h3>Cobertura não é qualidade</h3>
+        <p>80% de linhas cobertas com asserções fracas vale menos que 60% cobrindo os caminhos críticos de negócio.
+          Cobertura é bússola para achar buracos — não troféu.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ============ 10. UX ============ -->
+<section id="ux"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num p">10</span><h2>UX: projetar para<br>quem usa, com evidência</h2></div>
+  <p class="sec-lead reveal">UX entra no discovery e não sai mais: pesquisa alimenta a story, protótipo valida antes do código,
+    teste de usabilidade confirma depois. Clique nas etapas do processo.</p>
+
+  <div class="ux-steps reveal" id="uxSteps" role="group" aria-label="Etapas do processo de UX"></div>
+  <div class="card reveal" id="uxDetail" aria-live="polite" style="margin-bottom:16px"></div>
+
+  <h3 style="font-size:1.45rem;margin:40px 0 6px">As 10 heurísticas de Nielsen</h3>
+  <p style="color:var(--muted);max-width:720px;margin-bottom:18px">O checklist clássico de avaliação de interface — usado em revisão de design e em QA de experiência.</p>
+  <div class="heur reveal">
+    <div><b>01</b><span>Visibilidade do status</span><small>O sistema sempre diz o que está acontecendo.</small></div>
+    <div><b>02</b><span>Linguagem do mundo real</span><small>Palavras da usuária, não do banco de dados.</small></div>
+    <div><b>03</b><span>Controle e liberdade</span><small>Desfazer e sair sem punição.</small></div>
+    <div><b>04</b><span>Consistência e padrões</span><small>Mesma ação, mesmo lugar, mesmo nome.</small></div>
+    <div><b>05</b><span>Prevenção de erros</span><small>Melhor impedir o erro que explicá-lo.</small></div>
+    <div><b>06</b><span>Reconhecer &gt; lembrar</span><small>Opções visíveis, memória livre.</small></div>
+    <div><b>07</b><span>Flexibilidade e eficiência</span><small>Atalhos para quem já domina.</small></div>
+    <div><b>08</b><span>Design minimalista</span><small>Cada elemento compete por atenção.</small></div>
+    <div><b>09</b><span>Recuperação de erros</span><small>Mensagem clara + caminho de saída.</small></div>
+    <div><b>10</b><span>Ajuda e documentação</span><small>Encontrável, curta, orientada à tarefa.</small></div>
+  </div>
+
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card reveal"><p class="mini-h">Acessibilidade · WCAG</p><h3>Perceptível, operável, compreensível, robusto</h3>
+      <p>Contraste mínimo 4.5:1, navegação completa por teclado, foco visível, textos alternativos e alvos de toque ≥ 36px.
+        Acessibilidade é critério de aceite, não polimento final.</p></div>
+    <div class="card reveal"><p class="mini-h">Handoff UX → Dev</p><h3>Protótipo não é especificação</h3>
+      <ul class="check-list">
+        <li>Estados: vazio, carregando, erro, sucesso</li>
+        <li>Tokens do design system (cor, espaço, tipo)</li>
+        <li>Comportamento responsivo por breakpoint</li>
+        <li>Textos finais e mensagens de erro</li>
+      </ul></div>
+    <div class="card reveal"><p class="mini-h">Métricas de UX</p><h3>Experiência também se mede</h3>
+      <ul class="arrow-list">
+        <li><b style="color:var(--text)">Task success rate</b> — % que conclui a tarefa</li>
+        <li><b style="color:var(--text)">Time on task</b> — tempo até concluir</li>
+        <li><b style="color:var(--text)">SUS</b> — escala de usabilidade (0–100)</li>
+        <li><b style="color:var(--text)">CSAT / NPS</b> — satisfação e recomendação</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ============ 11. RISCOS ============ -->
+<section id="riscos"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num a">11</span><h2>Riscos, stakeholders<br>e comunicação</h2></div>
+  <p class="sec-lead reveal">Projeto sem risco mapeado é projeto com surpresa agendada. A matriz cruza probabilidade × impacto;
+    clique num risco para ver a mitigação. E quem precisa saber de quê, quando — sem reunião que poderia ser um status report.</p>
+
+  <div class="risk-wrap">
+    <div class="card reveal">
+      <p class="mini-h">Matriz de riscos · probabilidade × impacto</p>
+      <div class="matrix" id="riskMatrix" aria-label="Matriz de riscos interativa"></div>
+      <p style="font-size:.86rem;margin-top:14px">Eixo vertical: probabilidade (baixo → alto, de baixo para cima).
+        Horizontal: impacto. Vermelho pede plano ativo; verde, apenas monitoramento.</p>
+    </div>
+    <div id="riskList" class="reveal" aria-live="polite"></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px;align-items:start">
+    <div class="card reveal" style="padding:8px 22px">
+      <p class="mini-h" style="margin-top:16px">Plano de comunicação</p>
+      <table class="stack">
+        <thead><tr><th>Público</th><th>O quê</th><th>Canal / frequência</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Público">Time</td><td data-l="O quê">Fluxo, impedimentos, decisões técnicas</td><td data-l="Canal">Daily + board sempre atualizado</td></tr>
+          <tr><td data-l="Público">PO / Produto</td><td data-l="O quê">Progresso da meta, riscos, trade-offs</td><td data-l="Canal">Review quinzenal + status report</td></tr>
+          <tr><td data-l="Público">Stakeholders</td><td data-l="O quê">Roadmap, marcos, mudanças de escopo</td><td data-l="Canal">Demo mensal + relatório executivo</td></tr>
+          <tr><td data-l="Público">Usuários</td><td data-l="O quê">Novidades, manutenções, incidentes</td><td data-l="Canal">Changelog + status page</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card reveal">
+      <p class="mini-h">Status report · exemplo semanal</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+        <span class="rag" style="background:rgba(163,230,53,.16);color:var(--lime)">● Escopo: verde</span>
+        <span class="rag" style="background:rgba(251,191,36,.16);color:var(--amber)">● Prazo: amarelo</span>
+        <span class="rag" style="background:rgba(163,230,53,.16);color:var(--lime)">● Qualidade: verde</span>
+      </div>
+      <ul class="arrow-list">
+        <li><b style="color:var(--text)">Entregue:</b> checkout Pix em homologação, 38 de 52 points da sprint.</li>
+        <li><b style="color:var(--text)">Atenção:</b> integração com o gateway atrasou 2 dias — meta ainda viável com a flag desligada.</li>
+        <li><b style="color:var(--text)">Decisão necessária:</b> aprovar rollout canary de 5% para sexta-feira.</li>
+        <li><b style="color:var(--text)">Próximo marco:</b> review + go/no-go da release v2.5.0.</li>
+      </ul>
+      <p style="margin-top:14px;font-size:.92rem">Status bom cabe em uma tela, diz o que mudou e pede decisões explícitas.
+        Amarelo cedo vale mais que vermelho tarde.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ============ 12. TEMPLATES ============ -->
+<section id="templates"><div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num l">12</span><h2>Templates reutilizáveis</h2></div>
+  <p class="sec-lead reveal">Os quatro documentos que mantêm o fluxo honesto. Copie e use no seu time — template bom é
+    processo que não depende da memória de ninguém.</p>
+  <div class="grid g2" id="templateGrid"></div>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Gerenciar bem é tornar o trabalho <em>visível</em> — e o próximo passo, óbvio.</p>
+    <p style="color:var(--muted);max-width:680px;margin-top:20px">FLUXO mapeia, em um único site, o caminho completo de um sistema:
+      discovery, UX research, user stories, DER e diagramas, work items, board Kanban, sprints, QA, releases, metodologia ágil,
+      riscos e templates — do problema à operação.</p>
+    <div class="hero-cta">
+      <a class="btn solid" href="https://portfolio-karolaine-brandelero.pages.dev/" target="_blank" rel="noopener">Ver o portfólio completo ↗</a>
+      <a class="btn" href="#topo">Voltar ao topo ↑</a>
+    </div>
+    <p style="color:var(--faint);font-size:.92rem;margin-top:44px;border-top:1px solid var(--line);padding-top:24px">
+      FLUXO — Gestão de Projetos, Produto &amp; Entrega Ágil.<br>
+      Projeto de portfólio em HTML5 puro, feito por <b style="color:var(--muted)">Karolaine Brandelero</b>,
+      Engenheira de Software, Arquiteta de Sistemas e IA Aplicada.</p>
+  </div>
+</footer>
+<script>
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+/* ================= DADOS: ETAPAS ================= */
+var STAGES=[
+{n:"Discovery",c:"#a78bfa",dur:"1–3 semanas",obj:"Entender o problema antes de desenhar a solução: quem sofre, quanto custa, vale resolver?",
+ inp:["Demanda do negócio","Dados de uso e suporte","Concorrência e mercado"],out:["Problema validado","Hipóteses e métricas de sucesso","Escopo inicial (MVP)"],
+ roles:[["PO",1],["UX",0],["Stakeholders",0],["Tech Lead",0]],
+ dor:["Pergunta de negócio clara","Acesso a usuários/dados"],dod:["Problema evidenciado, não achismo","Métrica de sucesso definida","Go / no-go registrado"]},
+{n:"UX Research",c:"#f472b6",dur:"1–2 semanas",obj:"Ouvir quem usa: entrevistas, observação e análise para projetar sobre comportamento real.",
+ inp:["Problema validado","Recrutamento de participantes"],out:["Personas","Jornada do usuário (as-is)","Insights priorizados"],
+ roles:[["UX",1],["PO",0],["QA",0]],
+ dor:["Roteiro de pesquisa aprovado","Participantes recrutados"],dod:["Achados sintetizados e compartilhados","Personas validadas com o time"]},
+{n:"Requisitos & User Stories",c:"#f472b6",dur:"Contínuo",obj:"Traduzir o problema em histórias fatiadas, com valor e critérios de aceite testáveis.",
+ inp:["Personas e jornada","Regras de negócio"],out:["Épicos, features e stories","Critérios Dado/Quando/Então","Backlog ordenado"],
+ roles:[["PO",1],["UX",0],["Dev",0],["QA",0]],
+ dor:["Valor de negócio claro"],dod:["Stories INVEST","Critérios de aceite escritos","Prioridade definida pelo PO"]},
+{n:"Arquitetura & DER",c:"#60a5fa",dur:"Dias–semanas",obj:"Desenhar a estrutura: entidades, integrações, decisões técnicas e seus trade-offs.",
+ inp:["Stories priorizadas","Restrições técnicas e de prazo"],out:["DER e diagramas","ADRs (decisões registradas)","Contratos de API"],
+ roles:[["Tech Lead",1],["Dev",0],["PO",0]],
+ dor:["Escopo do MVP fechado"],dod:["Modelo revisado pelo time","Riscos técnicos mapeados","Decisões documentadas"]},
+{n:"Backlog & Priorização",c:"#22d3ee",dur:"Contínuo",obj:"Ordenar o trabalho por valor, risco e dependência — uma fila só, sem prioridades paralelas.",
+ inp:["Stories refinadas","Feedback de usuários","Dívida técnica conhecida"],out:["Backlog ordenado (MoSCoW/WSJF)","Roadmap por trimestre"],
+ roles:[["PO",1],["SM",0],["Time",0]],
+ dor:["Itens estimáveis"],dod:["Topo do backlog pronto (DoR)","Dependências sinalizadas"]},
+{n:"Sprint Planning",c:"#fbbf24",dur:"Até 4h",obj:"Comprometer uma meta e o conjunto de itens que cabe na capacity real do time.",
+ inp:["Backlog ordenado","Velocity histórica","Capacity da sprint"],out:["Meta da sprint","Sprint backlog","Plano de execução inicial"],
+ roles:[["Time",1],["PO",0],["SM",0]],
+ dor:["Itens do topo refinados"],dod:["Meta escrita em uma frase","Compromisso ≤ capacity"]},
+{n:"Desenvolvimento",c:"#22d3ee",dur:"Dias",obj:"Construir em fatias pequenas, com testes automatizados nascendo junto com o código.",
+ inp:["Story pronta (DoR)","Protótipo e critérios"],out:["Código em branch + PR","Testes automatizados","Item em Code Review"],
+ roles:[["Dev",1],["QA",0],["UX",0]],
+ dor:["Critérios de aceite claros","Ambiente de dev disponível"],dod:["CI verde","Cobertura das regras novas","PR vinculado ao work item"]},
+{n:"Code Review",c:"#a78bfa",dur:"Horas–1 dia",obj:"Quatro olhos no código: qualidade, segurança, legibilidade e conhecimento compartilhado.",
+ inp:["PR aberto com contexto"],out:["Aprovação registrada","Ajustes aplicados","Merge na branch principal"],
+ roles:[["Dev revisor",1],["Autor do PR",0]],
+ dor:["CI verde","Descrição do PR completa"],dod:["≥1 aprovação","Sem comentário aberto","Sem segredo/credencial no código"]},
+{n:"QA & Testes",c:"#fbbf24",dur:"Dias",obj:"Verificar critérios de aceite, regressão e comportamento exploratório em homologação.",
+ inp:["Build em homologação","Casos de teste"],out:["Evidências de teste","Bugs registrados e triados","Parecer de qualidade"],
+ roles:[["QA",1],["Dev",0],["PO",0]],
+ dor:["Critérios de entrada atendidos"],dod:["Critérios de saída atendidos","Zero bug crítico aberto"]},
+{n:"Homologação",c:"#2dd4bf",dur:"1–3 dias",obj:"Aceite formal: PO e stakeholders validam o incremento contra o valor prometido.",
+ inp:["Parecer de QA","Incremento demonstrável"],out:["Aceite registrado","Ajustes ou nova story","Go/no-go da release"],
+ roles:[["PO",1],["Stakeholders",0],["QA",0]],
+ dor:["Ambiente espelho da produção"],dod:["Aceite explícito do PO","Pendências viraram itens do backlog"]},
+{n:"Deploy / Release",c:"#a3e635",dur:"Minutos–horas",obj:"Publicar com segurança: pipeline automatizado, canary, feature flags e rollback pronto.",
+ inp:["Release candidata aprovada","Checklist de go-live"],out:["Versão em produção","Changelog publicado","Monitoramento ativo"],
+ roles:[["Dev/DevOps",1],["PO",0],["QA",0]],
+ dor:["Checklist de go-live completo"],dod:["Deploy verificado em produção","Métricas estáveis pós-release"]},
+{n:"Operação & Retrospectiva",c:"#f472b6",dur:"Contínuo",obj:"Observar o sistema vivo, aprender com métricas e melhorar o processo a cada ciclo.",
+ inp:["Métricas de uso e erro","Feedback de usuários"],out:["Insights para o backlog","Melhorias de processo","Incidentes tratados e documentados"],
+ roles:[["Time",1],["SM",0],["PO",0]],
+ dor:["Dashboards e alertas ativos"],dod:["Retro com ações e donos","Aprendizados registrados"]}
+];
+var stageSel=0;
+function renderStages(){
+  $("#stages").innerHTML=STAGES.map(function(s,i){
+    return '<button type="button" class="stage" style="--c:'+s.c+'" data-stage="'+i+'" aria-pressed="'+(i===stageSel)+'">'
+      +'<span class="n">'+String(i+1).padStart(2,"0")+'</span>'+(i<STAGES.length-1?'<span class="arr" aria-hidden="true">→</span>':"")
+      +'<b>'+s.n+'</b><small>'+s.dur+'</small></button>';
+  }).join("");
+  $$("#stages .stage").forEach(function(b){b.addEventListener("click",function(){stageSel=+b.dataset.stage;renderStages();renderStageDetail();});});
+}
+function liList(a){return "<ul class='arrow-list'>"+a.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>"}
+function checkList(a){return "<ul class='check-list'>"+a.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>"}
+function renderStageDetail(){
+  var s=STAGES[stageSel];
+  $("#stageDetail").innerHTML=
+   '<div class="detail-head"><div><p class="mini-h" style="color:'+s.c+'">Etapa '+String(stageSel+1).padStart(2,"0")+' de 12 · '+s.dur+'</p>'
+   +'<h3>'+s.n+'</h3><p class="obj">'+s.obj+'</p></div>'
+   +'<div><p class="mini-h">Responsáveis</p><div class="role-row">'
+   +s.roles.map(function(r){return '<span class="role'+(r[1]?" lead":"")+'">'+r[0]+(r[1]?" ★":"")+'</span>'}).join("")
+   +'</div><p style="color:var(--faint);font-size:.78rem;margin-top:8px">★ lidera a etapa</p></div></div>'
+   +'<div class="detail-grid">'
+   +'<div><p class="mini-h">Entradas</p>'+liList(s.inp)+'</div>'
+   +'<div><p class="mini-h">Saídas / artefatos</p>'+liList(s.out)+'</div>'
+   +'<div><p class="mini-h">Definition of Ready</p>'+checkList(s.dor)+'</div>'
+   +'<div><p class="mini-h">Definition of Done</p>'+checkList(s.dod)+'</div>'
+   +'</div>';
+}
+
+/* ================= USER STORIES ================= */
+var STORIES=[
+{label:"US-101 · Login seguro",epic:"Conta e acesso",feat:"Autenticação",pts:5,prio:"Alta",persona:"usuária cadastrada",
+ acao:"entrar com e-mail e senha (com opção de código por e-mail)",valor:"acessar minha conta com segurança, sem depender de senha decorada",
+ gwt:[["Dado","que estou na tela de login com credenciais válidas","Quando","confirmo o acesso","Então","sou redirecionada ao painel e a sessão dura 7 dias"],
+      ["Dado","que errei a senha 5 vezes seguidas","Quando","tento novamente","Então","o acesso é bloqueado por 15 min e recebo aviso por e-mail"],
+      ["Dado","que esqueci minha senha","Quando","peço o código de acesso","Então","recebo um código de 6 dígitos válido por 10 minutos"]],
+ tasks:["Endpoint de autenticação + hash de senha","Tela de login com estados de erro","Rate limit e bloqueio progressivo","Testes de segurança (força bruta, enumeração)"]},
+{label:"US-204 · Checkout com Pix",epic:"Compra online completa",feat:"Checkout",pts:8,prio:"Crítica",persona:"cliente comprando pelo celular",
+ acao:"pagar com Pix sem sair do checkout",valor:"concluir a compra em segundos, sem digitar cartão",
+ gwt:[["Dado","que estou no checkout com itens no carrinho","Quando","seleciono Pix e confirmo","Então","vejo QR code e código copia-e-cola com validade de 30 min"],
+      ["Dado","que o pagamento foi aprovado pelo banco","Quando","o webhook de confirmação chega","Então","o pedido muda para “pago” e recebo o e-mail de confirmação"],
+      ["Dado","que o QR code expirou sem pagamento","Quando","volto ao pedido","Então","posso gerar um novo código sem refazer o carrinho"]],
+ tasks:["Integração com gateway (criar cobrança Pix)","Webhook de confirmação idempotente","Tela de QR code com contagem regressiva","Expiração e regeneração do código","E2E do fluxo completo de compra"]},
+{label:"US-317 · Relatório de throughput",epic:"Gestão e métricas",feat:"Relatórios ágeis",pts:3,prio:"Média",persona:"líder de equipe",
+ acao:"ver o throughput semanal das últimas 8 semanas por equipe",valor:"prever entregas com base no histórico real, não em otimismo",
+ gwt:[["Dado","que existem itens concluídos no período","Quando","abro o relatório","Então","vejo barras semanais e a média móvel de 4 semanas"],
+      ["Dado","que filtro por uma equipe específica","Quando","aplico o filtro","Então","gráfico e média recalculam só com itens daquela equipe"],
+      ["Dado","que não há itens no período","Quando","abro o relatório","Então","vejo estado vazio explicando como os dados são gerados"]],
+ tasks:["Consulta agregada por semana/equipe","Gráfico de barras acessível (tabela alternativa)","Filtro por equipe com persistência"]}
+];
+var storySel=1;
+function renderStories(){
+  $("#storyTabs").innerHTML=STORIES.map(function(s,i){
+    return '<button type="button" class="chip'+(i===storySel?" active":"")+'" data-story="'+i+'" aria-pressed="'+(i===storySel)+'">'+s.label+'</button>';
+  }).join("");
+  $$("#storyTabs .chip").forEach(function(b){b.addEventListener("click",function(){storySel=+b.dataset.story;renderStories();});});
+  var s=STORIES[storySel];
+  $("#storyDetail").innerHTML=
+    '<p class="mini-h">Épico: '+s.epic+' &nbsp;→&nbsp; Feature: '+s.feat+'</p>'
+    +'<p style="font-family:var(--font-d);font-size:clamp(1.15rem,2.8vw,1.55rem);font-weight:700;line-height:1.45">Como <span style="color:var(--cyan)">'+s.persona+'</span>, quero <span style="color:var(--cyan)">'+s.acao+'</span>, para <span style="color:var(--lime)">'+s.valor+'</span>.</p>'
+    +'<div class="story-meta"><span class="tag">Story points: <b style="color:var(--text)">'+s.pts+'</b></span>'
+    +'<span class="tag">Prioridade: <b style="color:var(--text)">'+s.prio+'</b></span>'
+    +'<span class="tag">Status: <b style="color:var(--text)">Pronta (DoR ✓)</b></span></div>'
+    +'<p class="mini-h">Critérios de aceite</p><div class="gwt">'
+    +s.gwt.map(function(g){return '<div><span class="d"><b>'+g[0]+'</b></span> '+g[1]+' · <span class="q"><b>'+g[2]+'</b></span> '+g[3]+' · <span class="e"><b>'+g[4]+'</b></span> '+g[5]+'.</div>'}).join("")
+    +'</div><p class="mini-h" style="margin-top:22px">Tasks técnicas derivadas</p>'+checkList(s.tasks);
+}
+var POINT_HINTS={1:"1 point — trivial e conhecido: ajuste de texto, troca de ícone, config. Se levar mais de meio dia, não era 1.",
+2:"2 points — pequeno e bem entendido: um campo novo com validação simples, por exemplo.",
+3:"3 points — o tamanho “confortável”: uma tela simples ou regra de negócio contida. Boa story de referência.",
+5:"5 points — complexidade média, alguma incerteza: integração conhecida, vários estados de tela.",
+8:"8 points — grande: perto do limite do que cabe bem numa sprint. Pergunte se dá para fatiar.",
+13:"13 points — grande demais para comprometer: sinal de que falta refinamento. Fatie ou faça um spike antes."};
+function renderPoints(){
+  $("#points").innerHTML=[1,2,3,5,8,13].map(function(p){
+    return '<button type="button" class="point" data-pt="'+p+'" aria-label="'+p+' story points">'+p+'</button>';
+  }).join("");
+  $$("#points .point").forEach(function(b){b.addEventListener("click",function(){
+    $$("#points .point").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");
+    $("#pointHint").textContent=POINT_HINTS[b.dataset.pt];
+  });});
+  var d=$('#points .point[data-pt="5"]');if(d)d.click();
+}
+
+/* ================= DER ================= */
+var ENTITIES=[
+{id:"usuario",name:"Usuário",x:110,y:80,desc:"Pessoa que acessa o sistema, com um papel (PO, SM, Dev, QA, UX).",
+ attrs:[["id","UUID","PK"],["nome","VARCHAR(120)",""],["email","VARCHAR(160) UNIQUE",""],["papel","ENUM",""],["equipe_id","UUID","FK → Equipe"],["criado_em","TIMESTAMPTZ",""]]},
+{id:"equipe",name:"Equipe",x:110,y:300,desc:"Time multifuncional dono de projetos e sprints.",
+ attrs:[["id","UUID","PK"],["nome","VARCHAR(80)",""],["capacidade_semanal","INT (points)",""],["criado_em","TIMESTAMPTZ",""]]},
+{id:"projeto",name:"Projeto",x:110,y:520,desc:"Produto ou iniciativa com backlog, sprints e releases próprios.",
+ attrs:[["id","UUID","PK"],["nome","VARCHAR(120)",""],["descricao","TEXT",""],["equipe_id","UUID","FK → Equipe"],["status","ENUM",""],["inicio","DATE",""]]},
+{id:"epico",name:"Épico",x:390,y:80,desc:"Objetivo de negócio amplo, decomposto em features.",
+ attrs:[["id","UUID","PK"],["titulo","VARCHAR(160)",""],["objetivo","TEXT",""],["projeto_id","UUID","FK → Projeto"],["status","ENUM",""]]},
+{id:"feature",name:"Feature",x:390,y:300,desc:"Capacidade entregável do produto, filha de um épico.",
+ attrs:[["id","UUID","PK"],["titulo","VARCHAR(160)",""],["epico_id","UUID","FK → Épico"],["prioridade","ENUM",""]]},
+{id:"story",name:"UserStory",x:390,y:520,desc:"Valor para uma persona, com critérios de aceite testáveis.",
+ attrs:[["id","UUID","PK"],["persona","VARCHAR(80)",""],["acao","TEXT",""],["valor","TEXT",""],["criterios_aceite","JSONB",""],["story_points","INT",""],["feature_id","UUID","FK → Feature"]]},
+{id:"workitem",name:"WorkItem",x:680,y:300,desc:"Unidade de trabalho no board: story, task, bug, spike ou test case.",
+ attrs:[["id","VARCHAR (FLX-123)","PK"],["tipo","ENUM",""],["titulo","VARCHAR(180)",""],["status","ENUM",""],["prioridade","ENUM",""],["estimativa","INT",""],["responsavel_id","UUID","FK → Usuário"],["story_id","UUID NULL","FK → UserStory"],["pai_id","VARCHAR NULL","FK → WorkItem"]]},
+{id:"sprint",name:"Sprint",x:680,y:80,desc:"Caixa de tempo com meta e compromisso de itens.",
+ attrs:[["id","UUID","PK"],["meta","TEXT",""],["inicio","DATE",""],["fim","DATE",""],["projeto_id","UUID","FK → Projeto"],["velocity","INT NULL",""]]},
+{id:"release",name:"Release",x:680,y:520,desc:"Versão publicada em produção, com changelog e rollback.",
+ attrs:[["id","UUID","PK"],["versao","VARCHAR (SemVer)",""],["changelog","TEXT",""],["projeto_id","UUID","FK → Projeto"],["publicada_em","TIMESTAMPTZ NULL",""],["status","ENUM",""]]},
+{id:"teste",name:"CasoDeTeste",x:970,y:80,desc:"Verificação planejada que protege uma story.",
+ attrs:[["id","VARCHAR (CT-042)","PK"],["objetivo","TEXT",""],["passos","JSONB",""],["resultado_esperado","TEXT",""],["story_id","UUID","FK → UserStory"],["automatizado","BOOLEAN",""]]},
+{id:"bug",name:"Bug",x:970,y:300,desc:"Defeito encontrado, com reprodução, severidade e ciclo de vida próprio.",
+ attrs:[["id","UUID","PK"],["titulo","VARCHAR(180)",""],["passos_reproducao","TEXT",""],["severidade","ENUM",""],["status","ENUM",""],["work_item_id","VARCHAR","FK → WorkItem"],["reportado_por","UUID","FK → Usuário"]]},
+{id:"comentario",name:"Comentário/Anexo",x:970,y:520,desc:"Discussão e evidências ligadas a um work item — a memória do time.",
+ attrs:[["id","UUID","PK"],["texto","TEXT",""],["anexo_url","TEXT NULL",""],["autor_id","UUID","FK → Usuário"],["work_item_id","VARCHAR","FK → WorkItem"],["criado_em","TIMESTAMPTZ",""]]}
+];
+var RELS=[
+["equipe","usuario","1 : N","Uma equipe tem muitos usuários"],
+["equipe","projeto","1 : N","Uma equipe conduz muitos projetos"],
+["projeto","epico","1 : N","Um projeto se divide em épicos"],
+["epico","feature","1 : N","Um épico se divide em features"],
+["feature","story","1 : N","Uma feature se divide em user stories"],
+["story","workitem","1 : N","Uma story gera muitos work items (tasks)"],
+["sprint","workitem","N : N","Sprints e work items via sprint_work_items"],
+["projeto","sprint","1 : N","Um projeto tem muitas sprints"],
+["projeto","release","1 : N","Um projeto publica muitas releases"],
+["story","teste","1 : N","Uma story é protegida por casos de teste"],
+["workitem","bug","1 : N","Um work item pode originar bugs"],
+["workitem","comentario","1 : N","Um work item acumula comentários e anexos"],
+["usuario","workitem","1 : N","Um usuário é responsável por muitos itens"]
+];
+var entSel="workitem";
+function entById(id){return ENTITIES.filter(function(e){return e.id===id})[0]}
+function renderDER(){
+  var W=196,H=64,svg="";
+  RELS.forEach(function(r){
+    var a=entById(r[0]),b=entById(r[1]);
+    var x1=a.x+W/2,y1=a.y+H/2,x2=b.x+W/2,y2=b.y+H/2;
+    var dx=x2-x1,dy=y2-y1,len=Math.sqrt(dx*dx+dy*dy)||1;
+    var ux=dx/len,uy=dy/len;
+    var sx=x1+ux*(Math.abs(ux)>0.6?W/2:H/2),sy=y1+uy*(Math.abs(ux)>0.6?W/3.4:H/2);
+    var ex=x2-ux*(Math.abs(ux)>0.6?W/2:H/2),ey=y2-uy*(Math.abs(ux)>0.6?W/3.4:H/2);
+    svg+='<line class="rel" x1="'+sx+'" y1="'+sy+'" x2="'+ex+'" y2="'+ey+'"/>';
+    svg+='<text class="rel-lbl" x="'+((sx+ex)/2)+'" y="'+((sy+ey)/2-6)+'">'+r[2]+'</text>';
+  });
+  ENTITIES.forEach(function(e){
+    svg+='<g class="ent'+(e.id===entSel?" sel":"")+'" data-ent="'+e.id+'" tabindex="0" role="button" aria-label="Entidade '+e.name+'">'
+      +'<rect x="'+e.x+'" y="'+e.y+'" width="'+W+'" height="'+H+'" rx="13"/>'
+      +'<text x="'+(e.x+W/2)+'" y="'+(e.y+30)+'">'+e.name+'</text>'
+      +'<text class="sub" x="'+(e.x+W/2)+'" y="'+(e.y+50)+'">'+e.attrs.length+' atributos · clique p/ inspecionar</text></g>';
+  });
+  $("#derSvg").innerHTML=svg;
+  $$("#derSvg .ent").forEach(function(g){
+    g.addEventListener("click",function(){entSel=g.dataset.ent;renderDER();renderEntDetail();});
+    g.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();entSel=g.dataset.ent;renderDER();renderEntDetail();}});
+  });
+  $("#entChips").innerHTML=ENTITIES.map(function(e){
+    return '<button type="button" class="chip'+(e.id===entSel?" active":"")+'" data-ent="'+e.id+'" aria-pressed="'+(e.id===entSel)+'">'+e.name+'</button>';
+  }).join("");
+  $$("#entChips .chip").forEach(function(b){b.addEventListener("click",function(){entSel=b.dataset.ent;renderDER();renderEntDetail();});});
+}
+function renderEntDetail(){
+  var e=entById(entSel);
+  $("#entDetail").innerHTML='<p class="mini-h">Entidade selecionada</p><h3 style="font-size:1.5rem">'+e.name+'</h3>'
+    +'<p style="margin:8px 0 16px">'+e.desc+'</p>'
+    +'<table><thead><tr><th>Atributo</th><th>Tipo</th><th>Chave</th></tr></thead><tbody>'
+    +e.attrs.map(function(a){
+      var k=a[2]?('<span class="'+(a[2].indexOf("PK")===0?"pk":"fk")+'">'+a[2]+'</span>'):'<span style="color:var(--faint)">—</span>';
+      return '<tr><td>'+a[0]+'</td><td class="mono" style="font-size:.85rem">'+a[1]+'</td><td>'+k+'</td></tr>';
+    }).join("")+'</tbody></table>';
+}
+function renderRels(){
+  $("#relList").innerHTML=RELS.map(function(r){
+    return '<li><b style="color:var(--text)">'+entById(r[0]).name+' '+r[2]+' '+entById(r[1]).name+'</b> — '+r[3]+'.</li>';
+  }).join("");
+}
+
+/* ================= WORK ITEMS ================= */
+var WI=[
+["Epic","#a78bfa","Objetivo de negócio amplo que organiza features.","Responde: por que isso importa?","Duração: meses · sem estimativa própria"],
+["Feature","#60a5fa","Capacidade entregável e demonstrável do produto.","Responde: o que o produto ganha?","Duração: 1–3 sprints"],
+["Story","#22d3ee","Valor para uma persona, com critérios de aceite.","Responde: quem ganha o quê?","Points: 1–8 · cabe numa sprint"],
+["Task","#a3e635","Passo técnico para construir uma story.","Responde: como construímos?","Horas ou 1–2 dias"],
+["Bug","#fb7185","Comportamento diferente do esperado, com reprodução.","Responde: o que quebrou?","Severidade + evidência obrigatórias"],
+["Spike","#fbbf24","Investigação com prazo para reduzir incerteza.","Responde: o que precisamos descobrir?","Timebox fixo · saída é conhecimento"],
+["Test Case","#2dd4bf","Verificação planejada que protege uma story.","Responde: como sabemos que funciona?","Manual ou automatizado"],
+["Chore","#9fb0c6","Manutenção necessária sem valor direto ao usuário.","Responde: o que mantém a casa em ordem?","Upgrade, limpeza, dívida técnica"]
+];
+function renderWI(){
+  $("#wiGrid").innerHTML=WI.map(function(w){
+    return '<div class="wi" style="--c:'+w[1]+'"><b>'+w[0]+'<i>WORK ITEM</i></b><p>'+w[2]+'</p><p style="color:var(--text);font-weight:500">'+w[3]+'</p><small>'+w[4]+'</small></div>';
+  }).join("");
+}
+</script>
+<script>
+"use strict";
+/* ================= KANBAN ================= */
+var COLS=[
+{id:"backlog",name:"Backlog",c:"#9fb0c6",wip:0},
+{id:"todo",name:"To Do",c:"#60a5fa",wip:0},
+{id:"doing",name:"Doing",c:"#22d3ee",wip:3},
+{id:"review",name:"Code Review",c:"#a78bfa",wip:2},
+{id:"qa",name:"QA",c:"#fbbf24",wip:2},
+{id:"done",name:"Done",c:"#a3e635",wip:0}];
+var TYPE_C={Story:"#22d3ee",Task:"#a3e635",Bug:"#fb7185",Spike:"#fbbf24",Feature:"#60a5fa","Test Case":"#2dd4bf"};
+var PEOPLE={Marina:"#22d3ee",Rafael:"#a78bfa",Júlia:"#f472b6",Pedro:"#a3e635",Camila:"#fbbf24",Lucas:"#60a5fa"};
+var CARDS0=[
+["FLX-231","Story","Relatório de throughput por equipe","Marina",3,"Média","backlog"],
+["FLX-232","Spike","Investigar fila de notificações (SQS × Redis)","Rafael",2,"Baixa","backlog"],
+["FLX-233","Feature","Exportação de board em PDF","Júlia",8,"Baixa","backlog"],
+["FLX-218","Story","Login com código por e-mail","Camila",5,"Alta","todo"],
+["FLX-219","Task","Migração: tabela sprint_work_items","Pedro",2,"Alta","todo"],
+["FLX-220","Test Case","CT-051 · expiração do QR code Pix","Lucas",1,"Média","todo"],
+["FLX-204","Story","Checkout com Pix e QR dinâmico","Marina",8,"Crítica","doing"],
+["FLX-207","Task","Webhook de pagamento idempotente","Rafael",3,"Alta","doing"],
+["FLX-209","Bug","Card duplica ao arrastar entre colunas","Júlia",2,"Alta","doing"],
+["FLX-198","Story","Filtro do board por responsável","Pedro",3,"Média","review"],
+["FLX-201","Task","Cache de métricas do burndown","Camila",2,"Média","review"],
+["FLX-190","Story","Board com limite de WIP visível","Marina",5,"Alta","qa"],
+["FLX-193","Bug","Burndown ignora itens cancelados","Lucas",1,"Média","qa"],
+["FLX-180","Story","Cadastro de equipe e papéis","Júlia",5,"Alta","done"],
+["FLX-183","Task","Pipeline CI com testes automatizados","Rafael",3,"Alta","done"],
+["FLX-186","Test Case","CT-042 · pagamento via Pix (E2E)","Lucas",2,"Alta","done"]];
+var cards=JSON.parse(JSON.stringify(CARDS0));
+function colIdx(id){return COLS.findIndex(function(c){return c.id===id})}
+function initials(n){return n.slice(0,2).toUpperCase()}
+function renderBoardFilters(){
+  var types=["Todos os tipos"].concat(Object.keys(TYPE_C));
+  var who=["Todas as pessoas"].concat(Object.keys(PEOPLE));
+  $("#filterType").innerHTML=types.map(function(t){return '<option>'+t+'</option>'}).join("");
+  $("#filterWho").innerHTML=who.map(function(t){return '<option>'+t+'</option>'}).join("");
+}
+function renderBoard(){
+  var ft=$("#filterType").value,fw=$("#filterWho").value;
+  var visible=cards.filter(function(c){
+    return (ft.indexOf("Todos")===0||c[1]===ft)&&(fw.indexOf("Todas")===0||c[3]===fw);
+  });
+  $("#boardEl").innerHTML=COLS.map(function(col,ci){
+    var inCol=visible.filter(function(c){return c[6]===col.id});
+    var total=cards.filter(function(c){return c[6]===col.id}).length;
+    var over=col.wip&&total>col.wip;
+    var head='<div class="col-head"><span class="dot" style="background:'+col.c+'"></span><b>'+col.name+'</b>'
+      +'<span class="count">'+total+'</span>'
+      +(col.wip?'<span class="wip'+(over?" bad":"")+'">WIP '+(over?"⚠ ":"")+total+"/"+col.wip+'</span>':"")
+      +'</div>';
+    var body=inCol.length?inCol.map(function(c){
+      var idx=cards.indexOf(c);
+      return '<article class="kcard" draggable="true" data-idx="'+idx+'" style="--c:'+TYPE_C[c[1]]+'" aria-label="'+c[0]+' '+esc(c[2])+'">'
+        +'<div class="id"><span>'+c[0]+'</span><em>'+c[1]+'</em></div>'
+        +'<h4>'+esc(c[2])+'</h4>'
+        +'<div class="foot"><span class="avatar" style="background:'+PEOPLE[c[3]]+'" title="'+c[3]+'">'+initials(c[3])+'</span>'
+        +'<span class="pts">'+c[4]+' pts</span>'
+        +'<span class="prio" style="color:'+(c[5]==="Crítica"?"var(--red)":c[5]==="Alta"?"var(--amber)":"var(--faint)")+'">'+c[5].toUpperCase()+'</span>'
+        +'<span class="move"><button type="button" data-move="-1" data-idx="'+idx+'" '+(ci===0?"disabled":"")+' aria-label="Mover '+c[0]+' para a coluna anterior">‹</button>'
+        +'<button type="button" data-move="1" data-idx="'+idx+'" '+(ci===COLS.length-1?"disabled":"")+' aria-label="Mover '+c[0]+' para a próxima coluna">›</button></span>'
+        +'</div></article>';
+    }).join(""):'<div class="empty">Nenhum card aqui'+(ft.indexOf("Todos")!==0||fw.indexOf("Todas")!==0?" com esse filtro":"")+'.</div>';
+    return '<div class="col" data-col="'+col.id+'">'+head+body+'</div>';
+  }).join("");
+  var done=cards.filter(function(c){return c[6]==="done"}).length;
+  $("#boardSummary").textContent=done+" de "+cards.length+" itens concluídos ("+Math.round(done/cards.length*100)+"%)";
+  $$("#boardEl .move button").forEach(function(b){
+    b.addEventListener("click",function(){
+      var c=cards[+b.dataset.idx],ni=colIdx(c[6])+(+b.dataset.move);
+      if(ni<0||ni>=COLS.length)return;
+      c[6]=COLS[ni].id;renderBoard();boardFeedback(c);
+    });
+  });
+  var dragIdx=null;
+  $$("#boardEl .kcard").forEach(function(el){
+    el.addEventListener("dragstart",function(){dragIdx=+el.dataset.idx;el.classList.add("dragging");});
+    el.addEventListener("dragend",function(){el.classList.remove("dragging");$$("#boardEl .col").forEach(function(x){x.classList.remove("over")});});
+  });
+  $$("#boardEl .col").forEach(function(col){
+    col.addEventListener("dragover",function(e){e.preventDefault();col.classList.add("over");});
+    col.addEventListener("dragleave",function(){col.classList.remove("over");});
+    col.addEventListener("drop",function(e){
+      e.preventDefault();col.classList.remove("over");
+      if(dragIdx===null)return;
+      var c=cards[dragIdx];
+      if(c[6]!==col.dataset.col){c[6]=col.dataset.col;renderBoard();boardFeedback(c);}
+      dragIdx=null;
+    });
+  });
+}
+function boardFeedback(c){
+  var col=COLS[colIdx(c[6])];
+  var total=cards.filter(function(x){return x[6]===col.id}).length;
+  var msg=c[0]+" → "+col.name+".";
+  if(col.wip&&total>col.wip)msg+=" ⚠ WIP estourado em "+col.name+" ("+total+"/"+col.wip+"): termine algo antes de começar outra coisa.";
+  else if(c[6]==="done")msg+=" Item concluído — throughput +1. 🎉";
+  $("#boardMsg").textContent=msg;
+}
+
+/* ================= SPRINT ================= */
+var DAYS=[
+["Dia 1 · Seg","Planning","Meta + compromisso","Planning de até 4h: o time puxa itens até a capacity, quebra stories em tasks e escreve a meta da sprint em uma frase. Saída: sprint backlog visível no board."],
+["Dia 2 · Ter","Execução","Primeiros PRs","Desenvolvimento focado nas stories de maior risco primeiro. Daily de 15 min percorrendo o board da direita para a esquerda."],
+["Dia 3 · Qua","Execução","Code review fluindo","PRs pequenos e frequentes. QA já escreve casos de teste a partir dos critérios de aceite — shift-left na prática."],
+["Dia 4 · Qui","Refinement","Preparar o futuro","Refinamento de 1–2h: stories das próximas sprints ganham critérios, protótipo e estimativa. O backlog nunca seca."],
+["Dia 5 · Sex","Checkpoint","Burndown sob controle?","Leitura do burndown: estamos no ritmo ideal? Impedimentos escalados pelo SM. Sexta sem deploy arriscado."],
+["Dia 6 · Seg","Execução","Segunda metade","Foco em fechar itens abertos antes de abrir novos — WIP baixo, cycle time curto."],
+["Dia 7 · Ter","QA intenso","Homologação parcial","Itens prontos entram em homologação conforme ficam prontos, não todos no último dia."],
+["Dia 8 · Qua","Execução","Reta final","Congelamento de escopo novo: só entra o que ameaça a meta. Bugs críticos têm prioridade total."],
+["Dia 9 · Qui","Pré-review","Release candidata","Build candidata em homologação, regressão completa, checklist de go-live em andamento."],
+["Dia 10 · Sex","Review + Retro","Demonstrar e melhorar","Review com stakeholders (incremento funcionando + feedback) e retrospectiva do time com 1–2 melhorias acionáveis."]];
+var daySel=0;
+function renderDays(){
+  $("#sprintDays").innerHTML=DAYS.map(function(d,i){
+    return '<button type="button" class="day" data-day="'+i+'" aria-pressed="'+(i===daySel)+'"><span class="d">'+d[0]+'</span><b>'+d[1]+'</b><small>'+d[2]+'</small></button>';
+  }).join("");
+  $$("#sprintDays .day").forEach(function(b){b.addEventListener("click",function(){daySel=+b.dataset.day;renderDays();renderDayDetail();});});
+}
+function renderDayDetail(){
+  var d=DAYS[daySel];
+  $("#dayDetail").innerHTML='<p class="mini-h" style="color:var(--amber)">'+d[0]+' · '+d[2]+'</p><h3 style="font-size:1.35rem;margin-bottom:8px">'+d[1]+'</h3><p>'+d[3]+'</p>';
+}
+var BURN=[64,60,57,52,52,47,40,33,21,12,6];
+function renderBurndown(){
+  var W=640,H=360,L=52,R=18,T=22,B=44,iw=W-L-R,ih=H-T-B,max=70;
+  function X(i){return L+iw*i/10} function Y(v){return T+ih*(1-v/max)}
+  var s="";
+  [0,16,32,48,64].forEach(function(v){
+    s+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'" stroke="rgba(148,178,225,.13)"/>'
+      +'<text x="'+(L-9)+'" y="'+(Y(v)+4)+'" fill="#6d7f99" font-family="IBM Plex Mono" font-size="12" text-anchor="end">'+v+'</text>';
+  });
+  for(var i=0;i<=10;i++)s+='<text x="'+X(i)+'" y="'+(H-18)+'" fill="#6d7f99" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">'+(i===0?"início":"d"+i)+'</text>';
+  s+='<line x1="'+X(0)+'" y1="'+Y(64)+'" x2="'+X(10)+'" y2="'+Y(0)+'" stroke="#6d7f99" stroke-width="2" stroke-dasharray="6 6"/>';
+  var pts=BURN.map(function(v,i){return X(i)+","+Y(v)}).join(" ");
+  s+='<polygon points="'+X(0)+","+Y(0)+" "+pts+" "+X(10)+","+Y(0)+'" fill="rgba(34,211,238,.1)"/>';
+  s+='<polyline points="'+pts+'" fill="none" stroke="#22d3ee" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  BURN.forEach(function(v,i){
+    s+='<circle class="burn-pt" data-i="'+i+'" cx="'+X(i)+'" cy="'+Y(v)+'" r="7" fill="#0c111b" stroke="#22d3ee" stroke-width="3" style="cursor:pointer" tabindex="0" role="button" aria-label="Dia '+i+': '+v+' pontos restantes"/>';
+  });
+  $("#burndown").innerHTML=s;
+  var tip=$("#burnTip"),shell=$("#burndown").parentElement;
+  function show(el){
+    var i=+el.dataset.i,ideal=Math.round(64*(1-i/10));
+    tip.innerHTML=(i===0?"Início da sprint":"Dia "+i+" de 10")+"<br>Restante: <b style='color:var(--cyan)'>"+BURN[i]+" pts</b><br>Ideal: "+ideal+" pts"
+      +(i===4?"<br><span style='color:var(--amber)'>platô = impedimento</span>":"");
+    var r=el.getBoundingClientRect(),sr=shell.getBoundingClientRect();
+    tip.style.left=Math.min(r.left-sr.left+14,sr.width-180)+"px";
+    tip.style.top=Math.max(r.top-sr.top-64,4)+"px";
+    tip.style.opacity="1";
+  }
+  $$("#burndown .burn-pt").forEach(function(el){
+    el.addEventListener("mouseenter",function(){show(el)});
+    el.addEventListener("click",function(){show(el)});
+    el.addEventListener("focus",function(){show(el)});
+    el.addEventListener("mouseleave",function(){tip.style.opacity="0"});
+    el.addEventListener("blur",function(){tip.style.opacity="0"});
+  });
+}
+function renderVelocity(){
+  var v=[46,52,49,58,51,56],max=64;
+  $("#velocity").innerHTML=v.map(function(x,i){
+    return '<div><b>'+x+'</b><div class="bar'+(i===v.length-1?" avg":"")+'" style="height:'+Math.round(x/max*108)+'px"></div><span>S'+(i+1)+'</span></div>';
+  }).join("");
+}
+function renderCapacity(){
+  var t=+$("#capTeam").value,d=+$("#capDays").value,f=+$("#capFocus").value;
+  $("#capTeamV").textContent=t;$("#capDaysV").textContent=d;$("#capFocusV").textContent=f+"%";
+  var days=Math.round(t*d*f/100);
+  $("#capOut").textContent=days;
+  $("#capPts").textContent=Math.round(days*1.2)+" points";
+}
+
+/* ================= RELEASE ================= */
+var CICD=[
+["Commit","Push na branch","Código versionado com mensagem ligada ao work item (FLX-204). Nada de commit gigante sem contexto: fatias pequenas, revisão fácil."],
+["Build","Compilação + artefato","O CI compila, empacota e gera um artefato imutável e versionado. O mesmo artefato atravessa todos os ambientes — nunca se recompila para produção."],
+["Testes automatizados","Unitários, integração, E2E","A suíte roda a cada PR: lint, unitários, integração, E2E críticos e varredura de segurança. Vermelho aqui bloqueia o merge, sem exceção negociável."],
+["Homologação","Deploy em staging","Deploy automático no ambiente espelho. QA executa a regressão e o PO valida critérios de aceite com dados anonimizados."],
+["Aprovação","Go / no-go","Portão humano: PO aprova com base no parecer de QA e no checklist de go-live. Aprovação registrada, com nome e horário."],
+["Produção","Canary + monitoramento","Rollout gradual (5% → 25% → 100%) atrás de feature flag, com dashboards e alertas. Qualquer desvio dispara o plano de rollback."]];
+var cicdSel=2;
+function renderCICD(){
+  $("#cicd").innerHTML=CICD.map(function(s,i){
+    return '<button type="button" class="step" data-cicd="'+i+'" aria-pressed="'+(i===cicdSel)+'"><span class="n">ETAPA '+(i+1)+'</span><b>'+s[0]+'</b><small>'+s[1]+'</small></button>';
+  }).join("");
+  $$("#cicd .step").forEach(function(b){b.addEventListener("click",function(){cicdSel=+b.dataset.cicd;renderCICD();renderCICDDetail();});});
+}
+function renderCICDDetail(){
+  var s=CICD[cicdSel];
+  $("#cicdDetail").innerHTML='<p class="mini-h" style="color:var(--lime)">Pipeline · etapa '+(cicdSel+1)+' de 6</p><h3 style="font-size:1.3rem;margin-bottom:8px">'+s[0]+' — '+s[1]+'</h3><p>'+s[2]+'</p>';
+}
+var GOLIVE=[
+["Regressão automatizada verde","Suíte completa passando no build candidato"],
+["Zero bug crítico ou alto aberto","Bugs restantes triados e aceitos pelo PO"],
+["Migrações de banco testadas","Expand/migrate/contract validados em homologação"],
+["Feature flags configuradas","Estado inicial definido e dono nomeado"],
+["Plano de rollback ensaiado","Volta testada, não apenas escrita"],
+["Monitoramento e alertas ativos","Dashboards, logs e alertas da nova versão"],
+["Changelog e comunicação prontos","Usuários e suporte sabem o que muda"],
+["Janela de deploy aprovada","Horário de baixo tráfego + plantão definido"]];
+function renderGoLive(){
+  $("#goList").innerHTML=GOLIVE.map(function(g,i){
+    return '<label class="check-item"><input type="checkbox" data-go="'+i+'"><span><b>'+g[0]+'</b>'+g[1]+'</span></label>';
+  }).join("");
+  $$("#goList input").forEach(function(cb){cb.addEventListener("change",updateGoLive);});
+  updateGoLive();
+}
+function updateGoLive(){
+  var boxes=$$("#goList input"),done=boxes.filter(function(b){return b.checked}).length;
+  boxes.forEach(function(b){b.closest(".check-item").classList.toggle("done",b.checked);});
+  var pct=Math.round(done/boxes.length*100);
+  $("#goBar").style.width=pct+"%";$("#goPct").textContent=pct+"%";
+  $("#goMsg").textContent=pct===100?"✓ Go-live liberado: pode publicar a release.":
+    done===0?"":done+" de "+boxes.length+" itens prontos — faltam "+(boxes.length-done)+".";
+}
+var SV={maj:2,min:4,pat:1};
+var SV_HINT={major:"MAJOR: mudança incompatível (API quebrada, fluxo removido). Exige comunicação prévia e guia de migração.",
+minor:"MINOR: feature nova compatível com o que existia. É o lançamento típico de uma sprint.",
+patch:"PATCH: correção de bug sem mudar comportamento esperado. Pode sair a qualquer momento, inclusive fora da sprint."};
+function renderSemver(hint){
+  $("#svMaj").textContent=SV.maj;$("#svMin").textContent=SV.min;$("#svPat").textContent=SV.pat;
+  if(hint)$("#svHint").textContent=hint;
+}
+var FLAGS=[
+["pix_checkout","Checkout com Pix para 100% dos usuários",true],
+["novo_board","Novo board com WIP (rollout canary 25%)",true],
+["relatorio_throughput","Relatório de throughput (em validação interna)",false],
+["login_codigo_email","Login por código de e-mail",false]];
+function renderFlags(){
+  $("#flags").innerHTML=FLAGS.map(function(f,i){
+    return '<div class="flag"><div><b class="mono" style="font-size:.92rem">'+f[0]+'</b><small>'+f[1]+'</small></div>'
+      +'<span class="st" id="flagSt'+i+'" style="color:'+(f[2]?"var(--lime)":"var(--faint)")+'">'+(f[2]?"LIGADA":"DESLIGADA")+'</span>'
+      +'<span class="switch"><input type="checkbox" data-flag="'+i+'" '+(f[2]?"checked":"")+' aria-label="Alternar flag '+f[0]+'"><i></i></span></div>';
+  }).join("");
+  $$("#flags input").forEach(function(cb){cb.addEventListener("change",function(){
+    var st=$("#flagSt"+cb.dataset.flag);
+    st.textContent=cb.checked?"LIGADA":"DESLIGADA";
+    st.style.color=cb.checked?"var(--lime)":"var(--faint)";
+  });});
+}
+
+/* ================= QA / UX ================= */
+var PYR={
+unit:["Unitários — a base larga","Testam funções e regras isoladas, em milissegundos. São centenas, rodam a cada commit e apontam o erro exato. Meta: cobrir regras de negócio e caminhos de erro, não perseguir 100%."],
+int:["Integração — os contratos","Verificam se as peças conversam: API + banco, serviço + fila, webhook + pedido. Mais lentos que unitários, pegam o que o isolamento esconde."],
+e2e:["E2E — a ponta da pirâmide","Simulam a usuária real no navegador, do login à compra. Poucos e preciosos: só fluxos críticos, porque são lentos e frágeis de manter."]};
+function renderPyr(key){
+  $$("#pyramid .pyr").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.pyr===key);});
+  $("#pyrDetail").innerHTML="<h3>"+PYR[key][0]+"</h3><p>"+PYR[key][1]+"</p>";
+}
+var UX=[
+["Research","Entrevistas, testes de conceito e dados de uso para entender o problema antes da tela. Saída: insights com evidência, não opinião."],
+["Personas","Perfis baseados em pesquisa que representam quem usa — com objetivos, dores e contexto. A persona entra no template da user story."],
+["Jornada do usuário","Mapa ponta a ponta da experiência (as-is e to-be): etapas, emoções, pontos de atrito e oportunidades de melhoria."],
+["Wireframe","Estrutura e hierarquia sem cor nem enfeite: o que vai onde e em que ordem. Barato de mudar, ótimo para discutir cedo."],
+["Protótipo","Fluxo navegável de alta fidelidade para validar com usuários reais antes de escrever código de produção."],
+["Design System","Componentes, tokens e padrões reutilizáveis: consistência visual, velocidade de entrega e acessibilidade embutida."],
+["Teste de usabilidade","5 pessoas executando tarefas reais revelam a maioria dos problemas. Mede task success, tempo e onde a pessoa trava."]];
+var uxSel=0;
+function renderUX(){
+  $("#uxSteps").innerHTML=UX.map(function(u,i){
+    return '<button type="button" class="ux-step" data-ux="'+i+'" aria-pressed="'+(i===uxSel)+'"><span class="n">0'+(i+1)+'</span><b>'+u[0]+'</b></button>';
+  }).join("");
+  $$("#uxSteps .ux-step").forEach(function(b){b.addEventListener("click",function(){uxSel=+b.dataset.ux;renderUX();});});
+  $("#uxDetail").innerHTML='<p class="mini-h" style="color:var(--pink)">Processo de UX · etapa '+(uxSel+1)+' de 7</p><h3 style="font-size:1.3rem;margin-bottom:8px">'+UX[uxSel][0]+'</h3><p>'+UX[uxSel][1]+'</p>';
+}
+
+/* ================= RISCOS ================= */
+var RISKS=[
+["Gateway de pagamento instável",4,5,"Flag para desligar o Pix, fila de retentativa no webhook e provedor reserva avaliado."],
+["Escopo crescer no meio da sprint",4,3,"Meta da sprint como filtro: pedido novo entra no backlog, não na sprint. Troca só com saída equivalente."],
+["Pessoa-chave indisponível",2,5,"Pair programming, code review cruzado e decisões registradas (ADR) para ninguém ser gargalo único."],
+["Migração de banco falhar em produção",2,4,"Migração retrocompatível, ensaio em homologação e backup verificado antes da janela."],
+["Baixa adoção da feature nova",3,4,"Rollout canary com métrica de adoção; se não mover o ponteiro, iterar ou remover sem apego."],
+["Atraso de dependência externa (API parceira)",3,3,"Contrato mockado para o time não parar; spike de integração logo na primeira sprint."]];
+var riskSel=0;
+function renderRisks(){
+  var html='<div class="axis">prob. ↑</div>';
+  for(var imp=1;imp<=5;imp++)html+='<div class="axis">impacto '+imp+'</div>';
+  for(var prob=5;prob>=1;prob--){
+    html+='<div class="axis">'+prob+'</div>';
+    for(var imp2=1;imp2<=5;imp2++){
+      var score=prob*imp2,cls=score>=15?"hi":score>=8?"md":"lo";
+      var dots=RISKS.map(function(r,i){return (r[1]===prob&&r[2]===imp2)
+        ?'<button type="button" class="risk-dot'+(i===riskSel?" sel":"")+'" data-risk="'+i+'" aria-label="Risco '+(i+1)+': '+esc(r[0])+'">R'+(i+1)+'</button>':"";}).join("");
+      html+='<div class="cell '+cls+'">'+dots+'</div>';
+    }
+  }
+  $("#riskMatrix").innerHTML=html;
+  $("#riskList").innerHTML=RISKS.map(function(r,i){
+    return '<button type="button" class="risk-item'+(i===riskSel?" sel":"")+'" data-risk="'+i+'">'
+      +'<span class="rn">R'+(i+1)+'</span><span><b>'+r[0]+'</b>'
+      +'<small>Probabilidade '+r[1]+'/5 · Impacto '+r[2]+'/5 · <b style="color:var(--text)">Mitigação:</b> '+r[3]+'</small></span></button>';
+  }).join("");
+  $$("[data-risk]").forEach(function(b){b.addEventListener("click",function(){riskSel=+b.dataset.risk;renderRisks();});});
+}
+
+/* ================= TEMPLATES ================= */
+var TEMPLATES=[
+["User Story","Requisito pronto para refinamento",
+"## US-___ · [título curto]\n\nComo [persona],\nquero [ação / capacidade],\npara [valor / resultado].\n\n### Critérios de aceite\n- Dado [contexto], quando [ação], então [resultado].\n- Dado [erro/limite], quando [ação], então [comportamento].\n\n### Fora de escopo\n- [o que esta story NÃO faz]\n\nPontos: __ · Prioridade: __ · Protótipo: [link]"],
+["Pull Request","Revisão rápida e sem adivinhação",
+"## O que muda\n[resumo em 2–3 linhas] · Work item: FLX-___\n\n## Como testar\n1. [passo] → [resultado esperado]\n2. [passo] → [resultado esperado]\n\n## Checklist\n- [ ] Testes automatizados cobrindo a mudança\n- [ ] Sem segredos/credenciais no código\n- [ ] Migração retrocompatível (se houver)\n- [ ] Acessibilidade verificada (teclado/foco)"],
+["Release / Go-live","Publicação sem improviso",
+"## Release v__.__.__ — [data e janela]\n\n### Conteúdo\n- [features e correções, com work items]\n\n### Antes\n- [ ] Checklist de go-live 100%\n- [ ] Backup e rollback ensaiados\n- [ ] Flags configuradas\n\n### Depois\n- [ ] Canary monitorado por __ min\n- [ ] Changelog publicado\n- [ ] Suporte avisado"],
+["Retrospectiva","Melhoria contínua com dono",
+"## Retro da Sprint __ · [data]\n\n### O que funcionou\n- [prática para manter]\n\n### O que doeu\n- [fatos, sem culpados]\n\n### Experimentos da próxima sprint (máx. 2)\n- [ ] [ação] — dono: [nome] — revisar em: [data]\n\n### Ações da retro anterior\n- [status de cada uma]"]];
+function renderTemplates(){
+  $("#templateGrid").innerHTML=TEMPLATES.map(function(t,i){
+    return '<div class="card reveal"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px">'
+      +'<div><h3>'+t[0]+'</h3><p style="font-size:.9rem">'+t[1]+'</p></div>'
+      +'<button type="button" class="copy-btn" data-copy="'+i+'">Copiar</button></div>'
+      +'<pre>'+esc(t[2])+'</pre></div>';
+  }).join("");
+  $$("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
+    var text=TEMPLATES[+b.dataset.copy][2];
+    function done(){b.textContent="✓ Copiado";setTimeout(function(){b.textContent="Copiar"},2200);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+    else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+      ta.select();try{document.execCommand("copy");done();}catch(e){b.textContent="Selecione e copie";}
+      document.body.removeChild(ta);
+    }
+  });});
+}
+
+/* ================= NAV / SCROLL / CONTADORES ================= */
+function initChrome(){
+  var bar=$("#progress");
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+"%";
+  }
+  document.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  var links=$$("#navLinks a");
+  var map={};links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a;});
+  var spy=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(a){a.classList.remove("active")});
+        var a=map[e.target.id];if(a)a.classList.add("active");
+      }
+    });
+  },{rootMargin:"-30% 0px -60% 0px"});
+  ["mapa","stories","der","workitems","board","sprints","releases","metodologia","qa","ux","riscos","templates"]
+    .forEach(function(id){var el=document.getElementById(id);if(el)spy.observe(el);});
+  var rev=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rev.unobserve(e.target);}});
+  },{threshold:.08});
+  $$(".reveal").forEach(function(el){rev.observe(el);});
+  var counted=false;
+  var kpiObs=new IntersectionObserver(function(entries){
+    if(counted||!entries[0].isIntersecting)return;counted=true;
+    $$("#kpis [data-count]").forEach(function(el){
+      var target=+el.dataset.count,start=null;
+      function step(ts){
+        if(!start)start=ts;
+        var p=Math.min((ts-start)/1100,1);
+        el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+        if(p<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+    kpiObs.disconnect();
+  },{threshold:.3});
+  kpiObs.observe($("#kpis"));
+}
+
+/* ================= INIT ================= */
+renderStages();renderStageDetail();
+renderStories();renderPoints();
+renderDER();renderEntDetail();renderRels();
+renderWI();
+renderBoardFilters();renderBoard();
+$("#filterType").addEventListener("change",renderBoard);
+$("#filterWho").addEventListener("change",renderBoard);
+$("#boardReset").addEventListener("click",function(){
+  cards=JSON.parse(JSON.stringify(CARDS0));
+  $("#filterType").selectedIndex=0;$("#filterWho").selectedIndex=0;
+  renderBoard();$("#boardMsg").textContent="Board restaurado ao estado inicial da sprint.";
+});
+renderDays();renderDayDetail();renderBurndown();renderVelocity();renderCapacity();
+["capTeam","capDays","capFocus"].forEach(function(id){$("#"+id).addEventListener("input",renderCapacity);});
+renderCICD();renderCICDDetail();renderGoLive();renderSemver();renderFlags();
+$$("[data-bump]").forEach(function(b){b.addEventListener("click",function(){
+  var k=b.dataset.bump;
+  if(k==="major"){SV.maj++;SV.min=0;SV.pat=0;}
+  else if(k==="minor"){SV.min++;SV.pat=0;}
+  else SV.pat++;
+  renderSemver(SV_HINT[k]+" Nova versão: v"+SV.maj+"."+SV.min+"."+SV.pat+".");
+});});
+$$("#pyramid .pyr").forEach(function(b){b.addEventListener("click",function(){renderPyr(b.dataset.pyr);});});
+renderPyr("unit");
+renderUX();renderRisks();renderTemplates();
+initChrome();
+</script>
+</body>
+</html>
